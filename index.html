@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="ocean">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>花蓮縣教育輿情與正向亮點戰情中心</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
+    :root, [data-theme="ocean"] {
+      --bg-page: #f1f5f9; --bg-card: #ffffff; --bg-subtle: #f8fafc; --border-card: #e2e8f0;
+      --text-main: #0f172a; --text-muted: #475569; --nav-bg: #0f172a;
+      --hero-from: #0f172a; --hero-via: #0c4a6e; --hero-to: #0d9488;
+      --accent: #0284c7; --accent-hover: #0369a1; --tab-active-bg: #0f172a; --tab-active-text: #ffffff; --map-bg: #e0f2fe; --map-empty: #f8fafc; --map-stroke: #64748b; --map-label: #0f172a;
+    }
+    [data-theme="sunrise"] {
+      --bg-page: #fffbeb; --bg-card: #ffffff; --bg-subtle: #fef3c7; --border-card: #fde68a;
+      --text-main: #451a03; --text-muted: #78350f; --nav-bg: #7c2d12;
+      --hero-from: #9a3412; --hero-via: #ea580c; --hero-to: #f59e0b;
+      --accent: #ea580c; --accent-hover: #c2410c; --tab-active-bg: #9a3412; --tab-active-text: #ffffff; --map-bg: #fef3c7; --map-empty: #fffbeb; --map-stroke: #b45309; --map-label: #451a03;
+    }
+    [data-theme="night"] {
+      --bg-page: #020617; --bg-card: #0f172a; --bg-subtle: #1e293b; --border-card: #334155;
+      --text-main: #f1f5f9; --text-muted: #94a3b8; --nav-bg: #020617;
+      --hero-from: #020617; --hero-via: #1e1b4b; --hero-to: #0e7490;
+      --accent: #06b6d4; --accent-hover: #0891b2; --tab-active-bg: #06b6d4; --tab-active-text: #020617; --map-bg: #020617; --map-empty: #1e293b; --map-stroke: #475569; --map-label: #f1f5f9;
+    }
+    [data-theme="forest"] {
+      --bg-page: #f0fdf4; --bg-card: #ffffff; --bg-subtle: #dcfce7; --border-card: #bbf7d0;
+      --text-main: #14532d; --text-muted: #166534; --nav-bg: #14532d;
+      --hero-from: #14532d; --hero-via: #15803d; --hero-to: #0d9488;
+      --accent: #16a34a; --accent-hover: #15803d; --tab-active-bg: #14532d; --tab-active-text: #ffffff; --map-bg: #dcfce7; --map-empty: #f0fdf4; --map-stroke: #15803d; --map-label: #14532d;
+    }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page); color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .theme-nav { background-color: var(--nav-bg); }
+    .theme-card { background-color: var(--bg-card); border-color: var(--border-card); color: var(--text-main); }
+    .theme-subtle { background-color: var(--bg-subtle); border-color: var(--border-card); }
+    .theme-muted { color: var(--text-muted); }
+    .theme-hero { background: linear-gradient(125deg, var(--hero-from) 0%, var(--hero-via) 55%, var(--hero-to) 100%); }
+    .theme-map-box { background-color: var(--map-bg); border-color: var(--border-card); }
+    .theme-accent-btn { background-color: var(--accent); color: #ffffff; }
+    .theme-accent-btn:hover { background-color: var(--accent-hover); }
+    .tab-btn.active { background-color: var(--tab-active-bg); color: var(--tab-active-text); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2); }
+    [data-theme="night"] input, [data-theme="night"] select, [data-theme="night"] textarea {
+      background-color: #1e293b !important; color: #f8fafc !important; border-color: #475569 !important;
+    }
+    [data-theme="night"] .night-light-box { background-color: #1e293b !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+    [data-theme="night"] .night-text-fix { color: #e2e8f0 !important; }
+    .map-township { cursor: pointer; transition: all 0.2s ease; }
+    .map-township:hover { filter: brightness(1.1); stroke: #ffffff; stroke-width: 2; }
+    .map-township.selected { stroke: #f59e0b; stroke-width: 3; filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.7)); }
+    @keyframes pulseRing { 0% { transform: scale(0.95); opacity: 0.9; } 70%, 100% { transform: scale(1.65); opacity: 0; } }
+    .pulse-circle { transform-box: fill-box; transform-origin: center; animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+    @keyframes floatArrow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
+    .trend-up-anim { display: inline-block; animation: floatArrow 1.4s ease-in-out infinite; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      #printArea { display: block !important; background: #ffffff !important; color: #000000 !important; box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+      .print-break-inside { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- 頂部導覽列 -->
+  <div id="connection" role="status" style="background:#fff1c2;color:#713d0c;text-align:center;padding:9px;font:600 14px/1.6 sans-serif">正在讀取本機資料…</div>
+  <header class="no-print theme-nav text-white sticky top-0 z-30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-400 to-sky-400 border border-white/40 flex flex-col items-center justify-center text-slate-950 font-black shadow-md leading-none select-none" title="花蓮教育戰情中心">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L9 7l4 7 3-4 6 10H2z"/></svg>
+          <span class="text-[9px] tracking-tighter">花教</span>
+        </div>
+        <div>
+          <div class="text-sm md:text-base font-bold tracking-wide leading-tight">花蓮縣教育輿情與正向亮點戰情中心</div>
+          <div class="text-[11px] text-white/75 flex items-center gap-2">
+            <span id="roleStatusBadge" class="px-1.5 py-0.2 rounded bg-white/15 text-white font-semibold">👁️ 一般訪客閱覽</span>
+            <span class="hidden sm:inline">v5.0｜入口網 × 七大社群 × 自建 LLM (gemma4:26b)</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 4 版主題風格切換 -->
+        <div class="flex items-center gap-1 bg-white/10 border border-white/15 rounded-xl px-1.5 py-1 text-[11px]">
+          <span class="text-white/70 px-1 hidden md:inline"><i class="fa-solid fa-palette"></i></span>
+          <button onclick="setTheme('ocean')" data-theme-btn="ocean" class="theme-btn px-2 py-0.5 rounded-lg font-semibold transition">🌊 山海</button>
+          <button onclick="setTheme('sunrise')" data-theme-btn="sunrise" class="theme-btn px-2 py-0.5 rounded-lg font-semibold transition">☀️ 晨曦</button>
+          <button onclick="setTheme('night')" data-theme-btn="night" class="theme-btn px-2 py-0.5 rounded-lg font-semibold transition">🌌 暗夜</button>
+          <button onclick="setTheme('forest')" data-theme-btn="forest" class="theme-btn px-2 py-0.5 rounded-lg font-semibold transition">🌿 森活</button>
+        </div>
+        <div id="adminQuickActions" class="hidden items-center gap-1.5">
+          <button onclick="runFetchFeeds()" class="px-2.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-semibold flex items-center gap-1 transition">
+            <i class="fa-solid fa-rotate"></i><span class="hidden sm:inline">抓取訂閱</span>
+          </button>
+          <button onclick="runLlmBatch()" class="px-2.5 py-1.5 rounded-lg bg-violet-500 hover:bg-violet-400 text-white text-xs font-semibold flex items-center gap-1 transition">
+            <i class="fa-solid fa-wand-magic-sparkles"></i><span class="hidden sm:inline">AI 判讀</span>
+          </button>
+        </div>
+        <button id="adminLoginBtn" onclick="openAdminModal()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition shadow">
+          <i class="fa-solid fa-lock"></i> 本機管理
+        </button>
+        <button id="adminLogoutBtn" onclick="runAdminLogout()" class="hidden px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold items-center gap-1.5 transition shadow">
+          <i class="fa-solid fa-right-from-bracket"></i> 切回訪客
+        </button>
+      </div>
+    </div>
+    <!-- 主分頁導覽 -->
+    <div class="theme-card border-b">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+        <button id="tab-dashboard" onclick="switchTab('dashboard')" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-semibold whitespace-nowrap transition">
+          <i class="fa-solid fa-chart-line mr-1"></i>戰情總覽
+        </button>
+        <button id="tab-digest" onclick="switchTab('digest')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-semibold whitespace-nowrap hover:opacity-80 transition">
+          <i class="fa-solid fa-newspaper mr-1"></i>每週紀事與宣導
+        </button>
+        <button id="tab-patrol" onclick="switchTab('patrol')" class="admin-only-tab hidden tab-btn px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-semibold whitespace-nowrap hover:opacity-80 transition">
+          <i class="fa-solid fa-binoculars mr-1"></i>七大社群海巡收錄
+        </button>
+        <button id="tab-master" onclick="switchTab('master')" class="admin-only-tab hidden tab-btn px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-semibold whitespace-nowrap hover:opacity-80 transition">
+          <i class="fa-solid fa-school mr-1"></i>關鍵字與學校主檔
+        </button>
+        <button id="tab-analytics" onclick="switchTab('analytics')" class="admin-only-tab hidden tab-btn px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-semibold whitespace-nowrap hover:opacity-80 transition">
+          <i class="fa-solid fa-clipboard-list mr-1"></i>本機操作與瀏覽紀錄
+        </button>
+        <button id="tab-settings" onclick="switchTab('settings')" class="admin-only-tab hidden tab-btn px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-semibold whitespace-nowrap hover:opacity-80 transition">
+          <i class="fa-solid fa-gear mr-1"></i>系統設定與排程
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- 主題橫幅 Hero Banner（含一鍵立即搜尋） -->
+  <section class="no-print theme-hero text-white relative overflow-hidden shadow-md">
+    <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 1440 320">
+      <path fill="#ffffff" d="M0,224L60,197.3C120,171,240,117,360,122.7C480,128,600,192,720,197.3C840,203,960,149,1080,133.3C1200,117,1320,139,1380,149.3L1440,160L1440,320L0,320Z"></path>
+      <path fill="#ffffff" fill-opacity="0.5" d="M0,288L80,261.3C160,235,320,181,480,176C640,171,800,213,960,224C1120,235,1280,213,1360,202.7L1440,192L1440,320L0,320Z"></path>
+    </svg>
+    <div class="max-w-7xl mx-auto px-4 py-6 md:py-8 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold mb-2.5 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+            <span>即時監測：花蓮縣 13 鄉鎮市 × 大學至幼兒園 × 七大社群與入口網</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight leading-snug">
+            掌握花蓮教育正向亮點，即時預警校園輿情趨勢
+          </h1>
+          <p class="text-xs md:text-sm text-white/85 mt-1.5 leading-relaxed">
+            點擊任一教育議題皆可檢視 自建 LLM (gemma4:26b) 保留之 500+ 字深度實戰解方與摘要；整合水源國小雷達與每週校長／小編宣導懶人包。
+          </p>
+        </div>
+        <div class="w-full lg:w-[480px] bg-white/12 backdrop-blur-md border border-white/25 rounded-2xl p-3.5 shadow-xl">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-white/90 mb-2">
+            <button type="button" onclick="window.open('https://news.google.com/search?hl=zh-TW&amp;gl=TW&amp;ceid=TW:zh-Hant&amp;q='+encodeURIComponent('花蓮 '+el('heroSearchInput').value),'_blank','noopener,noreferrer')" class="underline">查新聞 ↗</button><span><i class="fa-solid fa-magnifying-glass-chart mr-1"></i>一鍵立即搜尋</span>
+            <span id="instantSearchModeHint" class="text-amber-200">訪客模式：即時檢索站內輿情庫</span>
+          </div>
+          <form onsubmit="handleInstantSearch(event)" class="flex gap-2">
+            <input id="heroSearchInput" type="text" placeholder="輸入學校、鄉鎮或議題（如：水源國小、營養午餐、霸凌）" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-xs md:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            <button type="submit" id="heroSearchBtn" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs md:text-sm font-extrabold whitespace-nowrap shadow flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-bolt"></i> 立即搜尋
+            </button>
+          </form>
+          <div class="flex flex-wrap items-center gap-1.5 mt-2.5 text-[11px]">
+            <span class="text-white/70">熱門快搜：</span>
+            <button onclick="quickHeroSearch('水源國小')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">水源國小</button>
+            <button onclick="quickHeroSearch('水源少棒')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">水源少棒</button>
+            <button onclick="quickHeroSearch('花蓮 營養午餐')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">營養午餐</button>
+            <button onclick="quickHeroSearch('花蓮 校園安全')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">校園安全</button>
+            <button onclick="quickHeroSearch('花蓮 獲獎')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">競賽獲獎</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 數據事件快覽彈窗（點擊任何有數據的指標、鄉鎮或排行直接展開事件） -->
+  <div id="drilldownModal" class="no-print fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-3 md:p-6">
+    <div class="theme-card border rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200/60 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="ddModalTitle" class="text-base font-extrabold"></h3>
+          <p id="ddModalSub" class="text-xs theme-muted"></p>
+        </div>
+        <button onclick="closeDrilldownModal()" class="p-1.5 rounded-lg theme-subtle hover:opacity-80"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="ddModalList" class="p-4 overflow-y-auto custom-scroll space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+  <!-- 事件詳情與 AI 深度解方 Modal（≥500字詳述 + 解方摘要，保存在本機） -->
+  <div id="eventModal" class="no-print fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs hidden items-center justify-center p-3 md:p-6">
+    <div class="theme-card border rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200/60 flex items-start justify-between gap-3">
+        <div>
+          <div id="evModalBadges" class="flex flex-wrap items-center gap-1.5 mb-1.5"></div>
+          <h3 id="evModalTitle" class="text-base md:text-lg font-extrabold leading-snug"></h3>
+          <div id="evModalMeta" class="text-xs theme-muted mt-1"></div>
+        </div>
+        <button onclick="closeEventModal()" class="p-1.5 rounded-lg theme-subtle hover:opacity-80"><i class="fa-solid fa-xmark text-base"></i></button>
+      </div>
+      <div class="p-5 overflow-y-auto custom-scroll space-y-4 flex-1">
+        <!-- 事件原始摘要與連結 -->
+        <div class="theme-subtle rounded-xl p-4 border">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold"><i class="fa-regular fa-newspaper text-sky-500 mr-1.5"></i>事件重點摘要</span>
+            <a id="evModalUrl" href="#" target="_blank" rel="noopener" class="text-xs text-sky-500 hover:underline font-bold">
+              前往原始新聞／貼文 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+          <p id="evModalSummary" class="text-sm leading-relaxed"></p>
+        </div>
+        <!-- AI 解方保留專區 -->
+        <div class="rounded-2xl border-2 border-violet-500/35 bg-violet-500/5 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-violet-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              <div>
+                <div class="text-sm font-extrabold">自建 LLM 深度實戰解方與摘要（保存在本機）</div>
+                <div id="evSolMeta" class="text-[11px] theme-muted">尚未生成解方</div>
+              </div>
+            </div>
+            <button id="evGenSolBtn" onclick="runGenerateEventSolution()" class="hidden px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> 生成／更新 500+ 字解方
+            </button>
+          </div>
+          <div id="evSolEmpty" class="text-center py-6 text-xs theme-muted">
+            <i class="fa-solid fa-robot text-2xl opacity-40 mb-2"></i>
+            <p>本事件尚未建立 AI 解方。本機管理後點擊上方按鈕即可呼叫自建 LLM 生成至少 500 字深度解方與摘要並保存在本機。</p>
+          </div>
+          <div id="evSolBody" class="hidden space-y-3">
+            <!-- 解方摘要 -->
+            <div class="night-light-box bg-white rounded-xl p-3.5 border border-violet-200">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-violet-700 night-text-fix"><i class="fa-solid fa-bolt mr-1"></i>解方核心摘要</span>
+                <button onclick="copyTextField('evSolSummaryText', '已複製 AI 解方摘要')" class="text-[11px] text-violet-600 hover:underline font-bold">
+                  <i class="fa-regular fa-copy mr-0.5"></i>複製摘要
+                </button>
+              </div>
+              <p id="evSolSummaryText" class="text-sm font-medium leading-relaxed"></p>
+            </div>
+            <!-- 500+ 字完整解方 -->
+            <div class="night-light-box bg-white rounded-xl p-4 border border-violet-200">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold text-violet-700 night-text-fix">
+                  <i class="fa-solid fa-book-open mr-1"></i>完整深度解方敘述
+                  <span id="evSolCharCount" class="ml-1.5 px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 text-[10px]"></span>
+                </span>
+                <button onclick="copyTextField('evSolDetailText', '已複製完整 AI 深度解方')" class="text-[11px] text-violet-600 hover:underline font-bold">
+                  <i class="fa-regular fa-copy mr-0.5"></i>複製全文
+                </button>
+              </div>
+              <div id="evSolDetailText" class="text-sm leading-7 whitespace-pre-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 本機管理 Modal -->
+  <div id="adminModal" class="no-print fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="theme-card border rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold flex items-center gap-2"><i class="fa-solid fa-shield-halved text-amber-500"></i>本機管理</h3>
+        <button onclick="closeAdminModal()" class="theme-muted hover:opacity-70"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+<p id="loginHint" class="text-sm mb-4"></p>
+      <form onsubmit="submitAdminLogin(event)" class="space-y-3">
+        <input id="adminPwdInput" type="password" required placeholder="請輸入管理者密碼" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+<input id="repeatPwd" type="password" placeholder="再次輸入新密碼" class="w-full p-3 rounded-xl border text-sm text-slate-900">
+<button id="loginSubmit" type="submit" class="w-full py-3 rounded-xl bg-amber-500 text-slate-950 font-bold">本機管理</button>
+      </form>
+    </div>
+  </div>
+  <!-- Toast & Loading -->
+  <div id="toastBox" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-md rounded-xl px-4 py-3 text-sm font-medium shadow-xl border"></div>
+  <div id="loadingOverlay" class="no-print fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[1px] hidden items-center justify-center">
+    <div class="bg-white text-slate-900 rounded-2xl px-6 py-5 shadow-2xl flex items-center gap-3">
+      <i class="fa-solid fa-circle-notch fa-spin text-2xl text-sky-600"></i>
+      <span id="loadingText" class="text-sm font-semibold">資料處理中，請稍候...</span>
+    </div>
+  </div>
+  <!-- 主內容區 -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-5 flex-1">
+<div id="initBanner" hidden></div>
+    <!-- ========================================================= -->
+    <!-- 分頁 1：戰情總覽 Dashboard                                 -->
+    <!-- ========================================================= -->
+    <section id="view-dashboard" class="space-y-5">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div onclick="openKpiDrilldown('all')" class="cursor-pointer theme-card rounded-2xl p-4 border shadow-sm hover:ring-2 hover:ring-sky-400 transition">
+          <div class="text-xs font-semibold theme-muted flex items-center justify-between"><span>總監測聲量</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i></div>
+          <div id="kpiTotal" class="text-2xl md:text-3xl font-extrabold mt-1">0</div>
+          <div id="kpiPending" class="text-[11px] theme-muted mt-1">待 AI 判讀：0 筆</div>
+        </div>
+        <div onclick="openKpiDrilldown('正向')" class="cursor-pointer theme-card rounded-2xl p-4 border border-emerald-400/40 shadow-sm hover:ring-2 hover:ring-emerald-400 transition">
+          <div class="text-xs font-semibold text-emerald-600 flex items-center justify-between"><span>正向亮點報導</span><i class="fa-solid fa-award text-emerald-500"></i></div>
+          <div id="kpiPos" class="text-2xl md:text-3xl font-extrabold text-emerald-600 mt-1">0</div>
+          <div id="kpiPosPct" class="text-[11px] text-emerald-600 mt-1">佔比 0%（點擊看明細）</div>
+        </div>
+        <div onclick="openKpiDrilldown('負向')" class="cursor-pointer theme-card rounded-2xl p-4 border border-rose-400/40 shadow-sm hover:ring-2 hover:ring-rose-400 transition">
+          <div class="text-xs font-semibold text-rose-600 flex items-center justify-between"><span>負向輿情預警</span><i class="fa-solid fa-triangle-exclamation text-rose-500"></i></div>
+          <div id="kpiNeg" class="text-2xl md:text-3xl font-extrabold text-rose-600 mt-1">0</div>
+          <div id="kpiNegPct" class="text-[11px] text-rose-600 mt-1">佔比 0%（點擊看明細）</div>
+        </div>
+        <div onclick="openKpiDrilldown('rising')" class="cursor-pointer theme-card rounded-2xl p-4 border border-amber-400/40 shadow-sm hover:ring-2 hover:ring-amber-400 transition">
+          <div class="text-xs font-semibold text-amber-600 flex items-center justify-between"><span>趨勢上升中議題</span><i class="fa-solid fa-fire text-amber-500"></i></div>
+          <div id="kpiRising" class="text-2xl md:text-3xl font-extrabold text-amber-500 mt-1">0</div>
+          <div class="text-[11px] text-amber-600 mt-1">點擊檢視上升中事件</div>
+        </div>
+        <div class="bg-gradient-to-br from-teal-700 to-emerald-800 text-white rounded-2xl p-4 shadow-sm col-span-2 md:col-span-1">
+          <div class="text-xs font-semibold text-teal-100 flex items-center justify-between"><span>水源國小焦點</span><i class="fa-solid fa-star text-amber-300"></i></div>
+          <div class="flex items-baseline gap-3 mt-1">
+            <button onclick="openKpiDrilldown('sy_pos')" class="text-xl font-extrabold text-emerald-200 hover:underline">正 <span id="kpiSyPos">0</span></button>
+            <button onclick="openKpiDrilldown('sy_neg')" class="text-xl font-extrabold text-rose-200 hover:underline">負 <span id="kpiSyNeg">0</span></button>
+          </div>
+          <div class="text-[11px] text-teal-100 mt-1">點擊數字直接開啟事件</div>
+        </div>
+      </div>
+      <!-- 主戰區：左 花蓮縣 13 鄉鎮市動態地理戰情圖 / 右 水源國小正負向專區 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 theme-card rounded-2xl border shadow-sm p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-bold flex items-center gap-2"><i class="fa-solid fa-map-location-dot text-sky-500"></i>花蓮縣 13 鄉鎮市地理區域動態戰情圖</h2>
+              <p class="text-xs theme-muted">點選任一鄉鎮市可即時連動下方學校排行與事件列表；▲上升 ▼下降 ●持平</p>
+            </div>
+            <div class="flex items-center gap-1 theme-subtle border p-1 rounded-xl text-xs font-semibold">
+              <button id="mapModeNeg" onclick="setMapMode('neg')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white transition">負向預警</button>
+              <button id="mapModePos" onclick="setMapMode('pos')" class="px-2.5 py-1 rounded-lg theme-muted hover:opacity-80 transition">正向亮點</button>
+              <button id="mapModeAll" onclick="setMapMode('all')" class="px-2.5 py-1 rounded-lg theme-muted hover:opacity-80 transition">總聲量</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 flex-1 items-center">
+            <div class="md:col-span-7 relative theme-map-box border rounded-xl p-2 flex items-center justify-center min-h-[480px] overflow-hidden">
+              <svg id="hualienSvg" viewBox="0 0 500 825" preserveAspectRatio="xMidYMid meet" class="w-full h-[470px] select-none"></svg>
+              <div id="mapTooltip" class="pointer-events-none hidden absolute top-3 left-3 bg-slate-900/95 text-white text-xs rounded-xl px-3 py-2 border border-slate-700 shadow-lg max-w-[200px]"></div>
+            </div>
+            <div class="md:col-span-5 flex flex-col h-[470px]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold">各鄉鎮市動態指標</span>
+                <button id="clearTownshipBtn" onclick="selectTownship('')" class="hidden text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold hover:bg-amber-200"><i class="fa-solid fa-xmark mr-1"></i>清除鄉鎮篩選</button>
+              </div>
+              <div id="townshipListBox" class="space-y-1.5 overflow-y-auto custom-scroll pr-1 flex-1"></div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 theme-card rounded-2xl border-2 border-teal-500/50 shadow-sm p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/60">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold mb-1">本校專屬監測雷達</span>
+              <h2 class="text-base font-bold">花蓮縣秀林鄉水源國小 正／負向新聞</h2>
+            </div>
+            <div class="flex gap-1 text-xs font-semibold">
+              <button onclick="setSyFilter('all')" id="syTabAll" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white">全部</button>
+              <button onclick="setSyFilter('正向')" id="syTabPos" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">正向</button>
+              <button onclick="setSyFilter('負向')" id="syTabNeg" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800">負向</button>
+            </div>
+          </div>
+          <div id="shueiyuanFeedBox" class="mt-3 space-y-2.5 overflow-y-auto custom-scroll flex-1 max-h-[370px] pr-1"></div>
+        </div>
+      </div>
+      <!-- 雙排行區 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="theme-card rounded-2xl border shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold"><i class="fa-solid fa-ranking-star text-amber-500 mr-1.5"></i>花蓮縣整體 正／負向議題排行</h2>
+            <span class="text-xs theme-muted">依分類聲量與趨勢權重排序</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-emerald-500/10 rounded-xl p-3 border border-emerald-500/25">
+              <h3 class="text-xs font-bold text-emerald-600 mb-2"><i class="fa-solid fa-arrow-trend-up mr-1"></i>正向亮點 Top 5</h3>
+              <div id="countyPosRank" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="bg-rose-500/10 rounded-xl p-3 border border-rose-500/25">
+              <h3 class="text-xs font-bold text-rose-600 mb-2"><i class="fa-solid fa-bell mr-1"></i>負向預警 Top 5</h3>
+              <div id="countyNegRank" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+        </div>
+        <div class="theme-card rounded-2xl border shadow-sm p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-bold"><i class="fa-solid fa-graduation-cap text-indigo-500 mr-1.5"></i>縣轄各級學校 正／負向排行</h2>
+            <div class="flex flex-wrap gap-1 text-[11px] font-semibold" id="levelFilterPills">
+              <button onclick="setRankLevel('')" class="level-pill px-2 py-1 rounded-lg bg-indigo-600 text-white" data-level="">全部</button>
+              <button onclick="setRankLevel('大學')" class="level-pill px-2 py-1 rounded-lg bg-slate-200 text-slate-800" data-level="大學">大學</button>
+              <button onclick="setRankLevel('高中職')" class="level-pill px-2 py-1 rounded-lg bg-slate-200 text-slate-800" data-level="高中職">高中職</button>
+              <button onclick="setRankLevel('國中')" class="level-pill px-2 py-1 rounded-lg bg-slate-200 text-slate-800" data-level="國中">國中</button>
+              <button onclick="setRankLevel('國小')" class="level-pill px-2 py-1 rounded-lg bg-slate-200 text-slate-800" data-level="國小">國小</button>
+              <button onclick="setRankLevel('幼兒園')" class="level-pill px-2 py-1 rounded-lg bg-slate-200 text-slate-800" data-level="幼兒園">幼兒園</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-emerald-500/10 rounded-xl p-3 border border-emerald-500/25">
+              <h3 class="text-xs font-bold text-emerald-600 mb-2">🌟 學校正向榜</h3>
+              <div id="schoolPosRank" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="bg-rose-500/10 rounded-xl p-3 border border-rose-500/25">
+              <h3 class="text-xs font-bold text-rose-600 mb-2">⚠️ 學校負向關注榜</h3>
+              <div id="schoolNegRank" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 底部事件分區查詢與明細（點擊卡片開啟 AI 深度解方視窗） -->
+      <div id="eventListAnchor" class="theme-card rounded-2xl border shadow-sm p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-bold"><i class="fa-solid fa-list-ul opacity-70 mr-1.5"></i>教育輿情事件分區查詢與明細</h2>
+            <p class="text-[11px] theme-muted">點擊任一事件「查看 AI 解方」即可開啟並保留 500+ 字深度解方與摘要</p>
+          </div>
+          <span id="eventCountLabel" class="text-xs font-semibold theme-muted">共 0 筆</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-2 mb-4">
+          <input id="fKeyword" oninput="renderEventList()" type="text" placeholder="搜尋標題、摘要、學校..." class="col-span-2 md:col-span-1 px-3 py-1.5 text-xs rounded-xl border border-slate-300" />
+          <select id="fTownship" onchange="renderEventList()" class="px-2.5 py-1.5 text-xs rounded-xl border border-slate-300 bg-white"><option value="">全部鄉鎮市</option></select>
+          <select id="fSchoolLevel" onchange="renderEventList()" class="px-2.5 py-1.5 text-xs rounded-xl border border-slate-300 bg-white">
+            <option value="">全部學制</option><option value="大學">大學</option><option value="高中職">高中職</option><option value="國中">國中</option><option value="國小">國小</option><option value="幼兒園">幼兒園</option>
+          </select>
+          <select id="fPlatform" onchange="renderEventList()" class="px-2.5 py-1.5 text-xs rounded-xl border border-slate-300 bg-white">
+            <option value="">全部來源平台</option><option value="大型入口網">大型入口網（全部）</option><option value="七大社群網">台灣七大社群（全部）</option>
+            <option value="LINE">LINE</option><option value="Facebook">Facebook</option><option value="YouTube">YouTube</option><option value="Instagram">Instagram</option><option value="TikTok">TikTok</option><option value="Dcard">Dcard</option><option value="Threads">Threads</option>
+          </select>
+          <select id="fSentiment" onchange="renderEventList()" class="px-2.5 py-1.5 text-xs rounded-xl border border-slate-300 bg-white">
+            <option value="">全部正負向</option><option value="正向">正向</option><option value="負向">負向</option><option value="中性">中性</option>
+          </select>
+          <select id="fTrend" onchange="renderEventList()" class="px-2.5 py-1.5 text-xs rounded-xl border border-slate-300 bg-white">
+            <option value="">全部趨勢</option><option value="上升">🔥 趨勢上升</option><option value="持平">● 持平</option><option value="下降">▼ 下降</option>
+          </select>
+        </div>
+        <div id="eventListBox" class="space-y-2.5 max-h-[540px] overflow-y-auto custom-scroll pr-1"></div>
+      </div>
+    </section>
+    <!-- ========================================================= -->
+    <!-- 分頁 2：每週教育紀事與宣導                                 -->
+    <!-- ========================================================= -->
+    <section id="view-digest" class="hidden space-y-5">
+      <div class="no-print theme-card rounded-2xl border shadow-sm p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold">每週教育紀事分享懶人包 & 教師宣導中心</h2>
+            <p class="text-xs theme-muted">一般訪客可查閱歷週報告、複製 LINE 懶人包與列印 A4；管理者可呼叫自建 LLM 即時生成新報告。</p>
+          </div>
+          <select id="historyDigestSelect" onchange="loadSelectedHistoryDigest()" class="px-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white"><option value="">調閱歷週存檔紀錄...</option></select>
+        </div>
+        <div id="digestAdminGenerator" class="hidden grid-cols-1 md:grid-cols-4 gap-3 items-end pt-3 border-t border-slate-200/60">
+          <div><label class="block text-xs font-semibold theme-muted mb-1">開始日期</label><input id="digStart" type="date" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300" /></div>
+          <div><label class="block text-xs font-semibold theme-muted mb-1">結束日期</label><input id="digEnd" type="date" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300" /></div>
+          <div>
+            <label class="block text-xs font-semibold theme-muted mb-1">整理身分與語氣</label>
+            <select id="digPersona" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white font-semibold">
+              <option value="principal">👔 校長視角（重點報告＋向老師宣導：典範學習／引以為戒）</option>
+              <option value="editor">📱 小編視角（每週教育紀事分享懶人包：適合 LINE／粉專）</option>
+            </select>
+          </div>
+          <div>
+            <button onclick="runGenerateDigest()" class="w-full px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs md:text-sm font-bold shadow flex items-center justify-center gap-2">
+產生本機週報</button><button onclick="runGenerateDigest(true)" class="mt-2 w-full rounded-xl bg-teal-700 text-white py-2 text-sm">使用 AI 撰寫週報</button>
+          </div>
+        </div>
+      </div>
+      <div id="printArea" class="theme-card rounded-2xl border shadow-sm p-6 md:p-8">
+        <div id="digestEmptyState" class="text-center py-12 theme-muted">
+          <i class="fa-regular fa-file-lines text-4xl mb-3 opacity-50"></i>
+          <p class="text-sm font-semibold">尚未生成或選取本週報告</p>
+          <p class="text-xs mt-1">請從右上方選單調閱歷週存檔，或登入管理者模式呼叫自建 LLM 生成新報告。</p>
+        </div>
+        <div id="digestContentArea" class="hidden space-y-5">
+          <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200/60">
+            <div class="flex items-center gap-2">
+              <span id="digBadgePersona" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800"></span>
+              <span id="digBadgeRange" class="text-xs theme-muted font-medium"></span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="copyLineDigest()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-brands fa-line text-sm"></i> 一鍵複製 LINE 懶人包</button>
+              <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl theme-accent-btn text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-print"></i> 列印 A4 宣導報告</button>
+            </div>
+          </div>
+          <div class="border-b-2 border-slate-700 pb-3">
+            <div class="text-xs font-bold theme-muted tracking-wider">花蓮縣教育輿情戰情中心・每週教育紀事與校務宣導</div>
+            <h2 id="digTitle" class="text-xl md:text-2xl font-extrabold mt-1"></h2>
+            <div id="digMetaLine" class="text-xs theme-muted mt-1"></div>
+          </div>
+          <div class="theme-subtle rounded-xl p-4 border print-break-inside">
+            <h3 class="text-sm font-bold mb-1.5"><i class="fa-solid fa-chart-simple text-sky-500 mr-1.5"></i>本週花蓮教育趨勢速覽</h3>
+            <p id="digOverview" class="text-sm leading-relaxed"></p>
+          </div>
+          <div class="bg-teal-500/10 rounded-xl p-4 border border-teal-500/30 print-break-inside">
+            <h3 class="text-sm font-bold text-teal-700 night-text-fix mb-1.5"><i class="fa-solid fa-school text-teal-600 mr-1.5"></i>水源國小本週焦點</h3>
+            <p id="digSyHighlight" class="text-sm leading-relaxed"></p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-emerald-500/10 rounded-xl p-4 border border-emerald-500/30 print-break-inside">
+              <h3 class="text-sm font-bold text-emerald-700 night-text-fix mb-2.5"><i class="fa-solid fa-award text-emerald-600 mr-1.5"></i>典範學習（正向借鏡）</h3>
+              <div id="digRoleModels" class="space-y-3 text-sm"></div>
+            </div>
+            <div class="bg-rose-500/10 rounded-xl p-4 border border-rose-500/30 print-break-inside">
+              <h3 class="text-sm font-bold text-rose-700 night-text-fix mb-2.5"><i class="fa-solid fa-shield-halved text-rose-600 mr-1.5"></i>引以為戒（風險防範）</h3>
+              <div id="digCautions" class="space-y-3 text-sm"></div>
+            </div>
+          </div>
+          <div class="bg-amber-500/10 rounded-xl p-4 border border-amber-500/30 print-break-inside">
+            <h3 class="text-sm font-bold text-amber-700 night-text-fix mb-2"><i class="fa-solid fa-list-check text-amber-600 mr-1.5"></i>給全體教職員的校內檢核與防雷提醒</h3>
+            <ul id="digChecklist" class="list-disc pl-5 space-y-1.5 text-sm"></ul>
+          </div>
+          <div class="bg-slate-900 text-white rounded-xl p-4 print-break-inside">
+            <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">結語與勉勵</h3>
+            <p id="digClosing" class="text-sm leading-relaxed"></p>
+          </div>
+          <div class="no-print pt-3 border-t border-slate-200/60">
+            <label class="block text-xs font-bold theme-muted mb-1.5">LINE 群組／粉專純文字懶人包</label>
+            <textarea id="digLineText" rows="8" class="w-full p-3 text-xs font-mono rounded-xl border border-slate-300"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========================================================= -->
+    <!-- 分頁 3：台灣七大社群海巡手動收錄 (管理者專用)               -->
+    <!-- ========================================================= -->
+    <section id="view-patrol" class="hidden max-w-3xl mx-auto">
+      <div class="theme-card rounded-2xl border shadow-sm p-6">
+        <h2 class="text-lg font-bold mb-1"><i class="fa-solid fa-binoculars text-amber-500 mr-2"></i>台灣七大社群海巡收錄</h2>
+        <p class="text-xs theme-muted mb-5">針對 LINE 封閉群組、Facebook 私密社團、IG、Threads、Dcard、TikTok、YouTube 貼文，送出後自動記帳至管理者稽核紀錄。</p>
+        <form onsubmit="submitManualPatrol(event)" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">來源平台 *</label>
+              <select id="pPlatform" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+                <option value="LINE">LINE（社群／群組／TODAY）</option><option value="Facebook">Facebook</option><option value="Threads">Threads</option><option value="Dcard">Dcard</option><option value="Instagram">Instagram</option><option value="YouTube">YouTube</option><option value="TikTok">TikTok</option><option value="大型入口網">其他入口網／新聞</option>
+              </select>
+            </div>
+            <div><label class="block text-xs font-bold mb-1">鄉鎮市（可自動）</label><select id="pTownship" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white"><option value="">自動判斷</option></select></div>
+            <div>
+              <label class="block text-xs font-bold mb-1">初步情感傾向</label>
+              <select id="pSentiment" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white"><option value="">依關鍵字判斷</option><option value="正向">正向</option><option value="負向">負向</option><option value="中性">中性</option></select>
+            </div>
+          </div>
+          <div><label class="block text-xs font-bold mb-1">貼文／報導標題 *</label><input id="pTitle" required type="text" placeholder="請輸入標題..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300" /></div>
+          <div><label class="block text-xs font-bold mb-1">原始貼文網址</label><input id="pUrl" type="url" placeholder="https://..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300" /></div>
+          <div><label class="block text-xs font-bold mb-1">貼文內文／重點摘要</label><textarea id="pSnippet" rows="4" placeholder="請貼上貼文內容或事件描述..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300"></textarea></div>
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer"><input id="pRunAi" type="checkbox" class="rounded text-violet-600 w-4 h-4" />送出後立即呼叫自建 LLM 進行正負向複核與摘要生成</label>
+          <button type="submit" class="w-full py-2.5 rounded-xl theme-accent-btn text-sm font-bold shadow"><i class="fa-solid fa-paper-plane mr-1.5"></i> 收錄至花蓮教育戰情庫</button>
+        </form>
+      </div>
+    </section>
+    <!-- ========================================================= -->
+    <!-- 分頁 4：關鍵字與學校主檔 (管理者專用)                      -->
+    <!-- ========================================================= -->
+    <section id="view-master" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="theme-card rounded-2xl border shadow-sm p-5">
+          <h2 class="text-base font-bold mb-3"><i class="fa-solid fa-tags text-emerald-500 mr-1.5"></i>正負向與白名單關鍵字管理</h2>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <select id="newKwType" class="px-2.5 py-1.5 text-xs rounded-xl border border-slate-300 bg-white"><option value="正向">正向</option><option value="負向">負向</option><option value="排除白名單">排除白名單</option><option value="水源專屬">水源專屬</option></select>
+            <input id="newKwWord" type="text" placeholder="輸入新關鍵字..." class="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-300" />
+            <button onclick="runAddKeyword()" class="px-3.5 py-1.5 rounded-xl theme-accent-btn text-xs font-bold">新增</button>
+          </div>
+          <div id="keywordListBox" class="space-y-1.5 max-h-[420px] overflow-y-auto custom-scroll pr-1 text-xs"></div>
+        </div>
+        <div class="theme-card rounded-2xl border shadow-sm p-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-bold"><i class="fa-solid fa-building-columns text-indigo-500 mr-1.5"></i>花蓮縣全學制學校主檔</h2>
+            <input id="schoolSearchInput" oninput="renderSchoolTable()" type="text" placeholder="搜尋校名、鄉鎮、別名..." class="px-3 py-1.5 text-xs rounded-xl border border-slate-300 w-44" />
+          </div>
+          <div class="max-h-[420px] overflow-y-auto custom-scroll">
+            <table class="w-full text-xs text-left">
+              <thead class="theme-subtle sticky top-0"><tr><th class="p-2">鄉鎮市</th><th class="p-2">學制</th><th class="p-2">學校名稱</th><th class="p-2">社群別名</th></tr></thead>
+              <tbody id="schoolTableBody" class="divide-y divide-slate-200/40"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========================================================= -->
+    <!-- 分頁 5：管理者異動稽核與訪客來源統計 (管理者專用)          -->
+    <!-- ========================================================= -->
+    <section id="view-analytics" class="hidden space-y-5">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="theme-card rounded-2xl p-4 border shadow-sm">
+          <div class="text-xs font-semibold theme-muted">累計總閱覽次數</div>
+          <div id="anTotalVisits" class="text-2xl font-extrabold text-sky-600 mt-1">0</div>
+        </div>
+        <div class="theme-card rounded-2xl p-4 border shadow-sm">
+          <div class="text-xs font-semibold theme-muted">今日閱覽次數</div>
+          <div id="anTodayVisits" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="theme-card rounded-2xl p-4 border shadow-sm">
+          <div class="text-xs font-semibold theme-muted">訪客來源管道數</div>
+          <div id="anSourceCount" class="text-2xl font-extrabold text-indigo-600 mt-1">0</div>
+        </div>
+        <div class="theme-card rounded-2xl p-4 border shadow-sm">
+          <div class="text-xs font-semibold theme-muted">管理者修改／新增紀錄</div>
+          <div id="anAuditCount" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 訪客來源統計 -->
+        <div class="lg:col-span-5 theme-card rounded-2xl border shadow-sm p-5">
+          <h2 class="text-base font-bold mb-1"><i class="fa-solid fa-share-nodes text-sky-500 mr-1.5"></i>訪客閱覽來源分佈</h2>
+          <p class="text-[11px] theme-muted mb-3">支援分享連結加註 <code>?src=LINE群組</code> 自動分類追蹤</p>
+          <div id="anSourceBars" class="space-y-2.5 text-xs"></div>
+        </div>
+        <!-- 管理者各頁修改/新增稽核紀錄 -->
+        <div class="lg:col-span-7 theme-card rounded-2xl border shadow-sm p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-bold"><i class="fa-solid fa-file-shield text-amber-500 mr-1.5"></i>管理者每一頁修改／新增稽核紀錄</h2>
+            <select id="auditPageFilter" onchange="renderAnalyticsTables()" class="px-2.5 py-1 text-xs rounded-lg border border-slate-300 bg-white">
+              <option value="">全部操作頁面</option>
+              <option value="戰情總覽">戰情總覽／一鍵搜尋</option>
+              <option value="事件詳情">事件詳情與AI解方</option>
+              <option value="每週紀事">每週紀事與宣導</option>
+              <option value="七大社群">七大社群海巡收錄</option>
+              <option value="關鍵字">關鍵字與學校主檔</option>
+              <option value="系統設定">系統設定與排程</option>
+            </select>
+          </div>
+          <div class="max-h-[340px] overflow-y-auto custom-scroll">
+            <table class="w-full text-xs text-left">
+              <thead class="theme-subtle sticky top-0"><tr><th class="p-2">時間</th><th class="p-2">頁面</th><th class="p-2">動作</th><th class="p-2">變更內容</th></tr></thead>
+              <tbody id="anAuditTableBody" class="divide-y divide-slate-200/40"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- 近期訪客閱覽明細 -->
+      <div class="theme-card rounded-2xl border shadow-sm p-5">
+        <h2 class="text-base font-bold mb-3"><i class="fa-solid fa-eye text-emerald-500 mr-1.5"></i>近期訪客閱覽明細（含來源與開啟議題）</h2>
+        <div class="max-h-[320px] overflow-y-auto custom-scroll">
+          <table class="w-full text-xs text-left">
+            <thead class="theme-subtle sticky top-0"><tr><th class="p-2">時間</th><th class="p-2">身分</th><th class="p-2">造訪來源</th><th class="p-2">裝置</th><th class="p-2">閱覽分頁／事件</th></tr></thead>
+            <tbody id="anVisitTableBody" class="divide-y divide-slate-200/40"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- ========================================================= -->
+    <!-- 分頁 6：系統設定、密碼管理與排程 (管理者專用)               -->
+    <!-- ========================================================= -->
+    <section id="view-settings" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="theme-card rounded-2xl border shadow-sm p-6 space-y-4">
+        <div>
+          <h2 class="text-lg font-bold"><i class="fa-solid fa-server text-violet-500 mr-2"></i>自建 LLM 伺服器與 API 串接設定 (v5.0)</h2>
+<p class="text-sm mt-2">僅連接可信任的 HTTPS 模型服務。按下 AI 功能時，事件內容會傳至該服務。金鑰僅存於本頁記憶體，重新整理或登出即清除。</p>
+        </div>
+        <div class="p-3 rounded-xl theme-subtle border text-xs flex flex-wrap items-center justify-between gap-2">
+          <span>目前自建 LLM 連線狀態：</span>
+          <span id="cfgLlmStatus" class="font-bold">檢查中...</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">串接協議模式</label>
+            <select id="cfgAiProvider" onchange="onAiProviderChange()" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+              <option value="openai">OpenAI 相容（https://app.truku.tw/ollama/v1）</option>
+              <option value="ollama">Ollama 原生（https://app.truku.tw/ollama）</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">自建伺服器端點網址 (Base URL)</label>
+            <input id="cfgAiBaseUrl" type="text" value="https://app.truku.tw/ollama/v1" placeholder="https://app.truku.tw/ollama/v1" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 font-mono" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">自建 LLM API Key（輸入新值即覆蓋，留空維持本頁金鑰）</label>
+            <input id="cfgLlmKey" type="password" placeholder="貼上 sk-truku-... 金鑰" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 font-mono" />
+          </div>
+          <div>
+<label>連線方式</label><select id="cfgRouteMode" class="w-full rounded border p-2"><option value="browser">瀏覽器直連</option></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">模型名稱（預設 <code>gemma4:26b</code>，自動相容全形冒號）</label>
+            <div class="flex gap-1.5">
+              <input id="cfgLlmModel" list="aiModelSuggestions" type="text" value="gemma4:26b" placeholder="gemma4:26b" class="flex-1 px-3 py-2 text-sm rounded-xl border border-slate-300 font-mono bg-white" />
+              <datalist id="aiModelSuggestions">
+                <option value="gemma4:26b"></option>
+              </datalist>
+              <button type="button" onclick="runDetectModels()" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold whitespace-nowrap"><i class="fa-solid fa-magnifying-glass mr-1"></i>偵測模型</button>
+            </div>
+            <div id="detectedModelsChips" class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" onclick="applyTrukuPreset('openai')" class="px-2 py-0.5 rounded-md bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold transition">⚡ OpenAI相容 + gemma4:26b</button>
+              <button type="button" onclick="applyTrukuPreset('ollama')" class="px-2 py-0.5 rounded-md bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-[11px] font-bold transition">⚡ Ollama原生 + gemma4:26b</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">趨勢上升判斷倍率門檻</label>
+            <input id="cfgTrendRatio" type="number" step="0.1" value="1.8" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button onclick="runSaveSettings(false)" class="px-4 py-2 rounded-xl theme-accent-btn text-xs font-bold"><i class="fa-solid fa-floppy-disk mr-1"></i> 儲存設定</button>
+          <button onclick="runSaveSettings(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i class="fa-solid fa-bolt mr-1"></i> 儲存並立即測試連線</button>
+          <button onclick="runTestLlm()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold"><i class="fa-solid fa-plug-circle-check mr-1"></i> 測試 API 連線</button>
+        </div>
+        <!-- 常駐 API 測試與端點診斷結果面板 -->
+        <div id="llmTestResultBox" class="hidden rounded-xl border p-3.5 text-xs space-y-1.5"></div>
+      </div>
+      <div class="theme-card rounded-2xl border shadow-sm p-6 space-y-3">
+        <h2 class="text-base font-bold"><i class="fa-solid fa-user-shield text-amber-500 mr-2"></i>管理者密碼安全設定</h2>
+        <div class="flex flex-wrap gap-2">
+          <input id="newAdminPwd" type="password" placeholder="輸入新管理者密碼（至少 12 碼）" class="flex-1 px-3 py-2 text-sm rounded-xl border border-slate-300" />
+          <button onclick="runChangeAdminPassword()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold">更新管理者密碼</button>
+        </div>
+      </div>
+      <div class="theme-card rounded-2xl border shadow-sm p-6 space-y-3">
+        <h2 class="text-base font-bold"><i class="fa-solid fa-clock text-sky-500 mr-2"></i>自動化排程與資料庫維護</h2>
+        <div id="cfgTriggerStatus" class="text-xs theme-subtle p-3 rounded-xl border">目前排程狀態：讀取中...</div>
+        <div class="flex flex-wrap gap-2">
+<button onclick="backup()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-sm">下載 JSON 備份</button>
+<label class="px-4 py-2 rounded-xl bg-indigo-700 text-white text-sm cursor-pointer">匯入 JSON 或 Events CSV<input type="file" accept=".csv,.json" class="hidden" onchange="restore(this)"></label>
+          <button onclick="runPurgeNonHualien()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold"><i class="fa-solid fa-broom mr-1"></i> 清除非花蓮縣舊新聞</button>
+          <button onclick="runSetupTriggers()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i class="fa-solid fa-play mr-1"></i> 每 30 分鐘更新訂閱</button>
+          <button onclick="runRemoveTriggers()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold"><i class="fa-solid fa-stop mr-1"></i> 停止本頁更新</button>
+        </div>
+      </div>
+    </section>
+  </main>
+<script src="./catalog.js"></script><script src="./local.js"></script>
+  <script>
+    const tags = new URLSearchParams(location.search);
+    const SERVER_URL_SOURCE = tags.get('src') || tags.get('utm_source') || tags.get('ref') || '';
+    const STATE = {
+      isAdmin: false,
+      adminToken: '',
+      events: [], townshipStats: [], schools: [], keywords: [], digests: [], config: {}, analytics: null,
+      mapMode: 'neg', selectedTownship: '', syFilter: 'all', rankLevel: '',
+      currentDigest: null, activeEventId: ''
+    };
+    const HUALIEN_MAP_POLYGONS = [
+  {
+    "name": "秀林鄉",
+    "d": "M435,32L384,32L358,20L250,14L180,21L156,31L145,32L143,43L153,45L159,52L171,58L175,62L176,68L172,74L171,86L156,102L144,109L146,121L134,149L127,159L129,176L138,183L136,197L138,219L155,219L179,227L186,241L191,242L198,250L204,261L205,271L219,288L237,292L240,287L247,286L252,289L256,299L264,307L275,305L276,294L273,288L275,282L294,267L300,258L311,252L316,236L314,221L319,201L323,199L325,191L334,180L326,174L327,164L331,160L348,160L355,155L356,149L369,143L378,128L375,117L388,110L392,104L397,77L396,67L412,55L415,50L415,39L434,47Z",
+    "cx": 226,
+    "cy": 160
+  },
+  {
+    "name": "新城鄉",
+    "d": "M419,40L415,40L416,50L413,55L397,67L398,77L395,85L392,106L388,111L383,114L379,114L376,117L379,128L373,136L373,140L375,143L389,144L397,153L401,153L403,147L415,131L401,106L401,90L408,73L415,65L428,56L435,54L435,48L432,48Z",
+    "cx": 395,
+    "cy": 129,
+    "callout": {
+      "tx": 448,
+      "ty": 84,
+      "ax": 395,
+      "ay": 116
+    }
+  },
+  {
+    "name": "花蓮市",
+    "d": "M425,143L423,138L416,132L411,132L403,142L397,144L371,140L367,146L356,150L356,157L364,160L370,160L376,154L384,155L388,162L384,170L380,173L380,178L386,184L396,187L400,180L408,174L425,151Z",
+    "cx": 402,
+    "cy": 158,
+    "callout": {
+      "tx": 448,
+      "ty": 146,
+      "ax": 402,
+      "ay": 154
+    }
+  },
+  {
+    "name": "吉安鄉",
+    "d": "M331,161L327,166L327,174L335,180L326,191L324,201L339,216L351,218L376,230L384,230L397,204L394,195L395,187L386,185L379,178L379,173L387,162L385,157L376,155L370,161L364,161L353,156L348,161Z",
+    "cx": 358,
+    "cy": 193
+  },
+  {
+    "name": "壽豐鄉",
+    "d": "M397,205L386,229L376,231L351,219L339,217L323,201L323,198L317,199L313,218L315,234L309,250L304,255L297,257L280,277L272,281L272,291L276,299L268,305L268,309L273,313L288,317L328,313L325,320L326,332L310,341L309,347L311,351L324,357L327,374L331,380L344,379L349,372L358,367L365,369L369,357L367,350L368,324L388,275L393,247L393,227L398,213Z",
+    "cx": 340,
+    "cy": 281
+  },
+  {
+    "name": "萬榮鄉",
+    "d": "M139,217L138,229L128,235L131,251L128,259L121,265L119,275L111,287L109,305L101,318L101,332L85,345L87,356L103,369L103,379L110,390L112,400L111,415L106,423L108,437L100,455L100,468L89,489L99,491L112,481L115,482L115,499L120,511L122,525L120,534L128,542L144,540L169,523L174,523L176,526L174,542L177,555L175,562L181,578L187,583L194,583L197,554L204,552L212,555L213,547L217,544L218,531L215,521L209,515L198,516L200,511L205,510L200,490L208,484L212,477L212,463L215,457L220,455L218,441L221,440L221,436L216,432L214,422L217,416L221,419L239,416L251,391L262,385L263,376L260,371L253,369L253,362L259,350L276,354L276,342L273,341L276,333L270,327L270,319L274,315L274,311L259,299L251,285L238,284L235,290L220,286L218,280L205,267L206,260L194,241L189,240L183,233L182,225L175,225L158,218Z",
+    "cx": 177,
+    "cy": 350
+  },
+  {
+    "name": "鳳林鎮",
+    "d": "M331,309L305,316L288,316L277,312L270,314L268,328L273,333L270,341L274,343L275,348L273,351L258,348L253,353L252,364L248,368L248,372L258,372L261,378L251,396L240,407L239,416L249,417L274,426L289,427L298,418L303,406L317,403L319,398L328,395L333,389L333,379L328,371L326,356L314,350L311,344L328,334L326,323L330,317Z",
+    "cx": 294,
+    "cy": 375
+  },
+  {
+    "name": "光復鄉",
+    "d": "M329,397L319,395L315,400L309,400L300,405L296,416L287,425L277,425L246,415L225,417L214,415L213,430L216,436L215,444L219,451L211,459L211,473L204,484L206,493L215,500L246,503L257,500L261,494L270,492L275,484L287,479L294,470L298,459L306,451L318,453L323,446L332,423L328,411Z",
+    "cx": 254,
+    "cy": 455
+  },
+  {
+    "name": "豐濱鄉",
+    "d": "M362,365L356,365L340,378L332,380L326,394L328,401L326,413L330,421L320,446L316,449L303,450L285,476L272,482L269,488L260,492L255,499L255,513L252,523L258,533L274,538L290,538L298,541L303,548L302,565L306,568L306,572L315,565L322,531L333,512L336,496L336,469L340,453L346,446L350,418L354,411L351,393L364,372Z",
+    "cx": 310,
+    "cy": 496
+  },
+  {
+    "name": "瑞穗鄉",
+    "d": "M199,486L203,508L197,510L196,518L209,518L216,528L216,540L210,551L196,551L194,578L192,581L184,583L178,597L178,605L191,610L196,621L202,627L208,628L223,601L231,593L237,591L243,581L247,579L247,592L262,592L264,594L263,601L269,608L269,614L272,615L273,619L277,614L284,613L288,604L289,592L293,588L303,587L305,568L302,567L301,560L306,549L307,537L277,537L260,532L258,523L254,521L259,515L255,506L256,500L227,501L210,494L205,486Z",
+    "cx": 273,
+    "cy": 566
+  },
+  {
+    "name": "卓溪鄉",
+    "d": "M111,477L109,481L97,489L75,490L63,500L44,502L45,520L40,526L41,548L31,558L24,559L14,636L24,695L24,708L30,712L40,727L77,741L124,743L141,734L153,721L159,704L170,699L156,687L156,681L168,673L178,647L186,637L187,631L194,627L198,619L193,609L186,607L179,601L184,591L186,579L177,562L176,521L166,522L155,531L146,533L143,538L130,540L121,531L123,522L122,509L116,496L117,477Z",
+    "cx": 99,
+    "cy": 617
+  },
+  {
+    "name": "玉里鎮",
+    "d": "M250,577L243,577L239,586L222,598L207,625L196,622L195,627L188,631L187,637L179,647L169,673L157,681L157,687L171,699L160,704L154,720L201,718L238,712L254,696L254,690L241,682L239,668L253,641L260,633L269,629L272,619L271,606L266,600L267,593L263,589L250,591L248,588Z",
+    "cx": 203,
+    "cy": 679
+  },
+  {
+    "name": "富里鄉",
+    "d": "M249,725L237,713L201,719L154,721L140,737L132,762L142,789L170,807L199,805L222,780L240,751Z",
+    "cx": 180,
+    "cy": 762
+  }
+];
+    // ========================================================================
+    // 訪客來源判別與非同步瀏覽紀錄
+    // ========================================================================
+    function detectVisitorSource() {
+      const cleaned = (SERVER_URL_SOURCE || '').replace(/<\?=.*?\?>/g, '').trim();
+      if (cleaned) return cleaned;
+      const ref = (document.referrer || '').toLowerCase();
+      if (!ref) return '直接造訪';
+      if (ref.includes('line.me') || ref.includes('liff')) return 'LINE 連結';
+      if (ref.includes('facebook.com') || ref.includes('fb.com')) return 'Facebook';
+      if (ref.includes('threads.net')) return 'Threads';
+      if (ref.includes('instagram.com')) return 'Instagram';
+      if (ref.includes('dcard.tw')) return 'Dcard';
+      if (ref.includes('youtube.com')) return 'YouTube';
+      if (ref.includes('google.com')) return 'Google 搜尋';
+      try { return '外部轉介 (' + new URL(document.referrer).hostname + ')'; } catch (e) { return '外部轉介'; }
+    }
+    function detectDeviceType() {
+      return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? '行動裝置' : '桌面裝置';
+    }
+    function trackVisit(pageTab, eventViewed) {
+      
+      requestData('recordVisitorAccess', [{
+        role: STATE.isAdmin ? '管理者' : '一般訪客',
+        source: detectVisitorSource(),
+        deviceType: detectDeviceType(),
+        pageTab: pageTab || '戰情總覽',
+        eventViewed: eventViewed || ''
+      }]).catch(() => {});
+    }
+    // ========================================================================
+    // 主題切換與 本機操作封裝
+    // ========================================================================
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem('HL_EDU_THEME', themeName);
+      setTimeout(() => { if (document.getElementById('hualienSvg')) renderHualienMap(); }, 20);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const active = btn.dataset.themeBtn === themeName;
+        btn.className = active
+          ? 'theme-btn px-2 py-0.5 rounded-lg font-bold bg-white text-slate-900 shadow-sm transition'
+          : 'theme-btn px-2 py-0.5 rounded-lg font-semibold text-white/80 hover:bg-white/15 transition';
+      });
+    }
+    function runLocal(fnName, args, onSuccess, loadingMsg) {
+      if (loadingMsg) showLoading(loadingMsg);
+      requestData(fnName,args || []).then(res => {
+        hideLoading();
+        if (onSuccess) onSuccess(res);
+      }).catch(err => {
+        hideLoading();
+        if (fnName === 'getDashboardData') el('connection').textContent=err.message;
+        showToast(err.message,'error');
+      });
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      setTheme(localStorage.getItem('HL_EDU_THEME') || 'ocean');
+      initDropdowns();
+      initDefaultDigestDates();
+      applyRoleUI();
+      loadDashboard(() => trackVisit('戰情總覽', ''));
+    });
+    function initDropdowns() {
+      const fT = document.getElementById('fTownship'), pT = document.getElementById('pTownship');
+      HUALIEN_MAP_POLYGONS.forEach(t => {
+        fT.innerHTML += `<option value="${t.name}">${t.name}</option>`;
+        pT.innerHTML += `<option value="${t.name}">${t.name}</option>`;
+      });
+      fT.innerHTML += `<option value="全縣性">全縣性（縣府／政策）</option>`;
+    }
+    function initDefaultDigestDates() {
+      const now = new Date(), prev = new Date(now.getTime() - 6 * 86400000);
+      document.getElementById('digEnd').value = day(now);
+      document.getElementById('digStart').value = day(prev);
+    }
+    // ========================================================================
+    // 管理者 / 一般訪客雙模式切換
+    // ========================================================================
+    function applyRoleUI() {
+      const isAdmin = STATE.isAdmin;
+      document.getElementById('roleStatusBadge').textContent = isAdmin ? '👑 管理者模式' : '👁️ 一般訪客閱覽';
+      document.getElementById('roleStatusBadge').className = isAdmin
+        ? 'px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-extrabold'
+        : 'px-1.5 py-0.2 rounded bg-white/15 text-white font-semibold';
+      document.getElementById('adminLoginBtn').classList.toggle('hidden', isAdmin);
+      document.getElementById('adminLogoutBtn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminLogoutBtn').classList.toggle('flex', isAdmin);
+      document.getElementById('adminQuickActions').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminQuickActions').classList.toggle('flex', isAdmin);
+      document.querySelectorAll('.admin-only-tab').forEach(el => el.classList.toggle('hidden', !isAdmin));
+      const digGen = document.getElementById('digestAdminGenerator');
+      digGen.classList.toggle('hidden', !isAdmin);
+      digGen.classList.toggle('grid', isAdmin);
+      document.getElementById('instantSearchModeHint').textContent = isAdmin
+        ? '管理者模式：搜尋本機與公開訂閱' : '訪客模式：即時檢索站內輿情庫';
+      document.getElementById('heroSearchBtn').innerHTML = isAdmin
+        ? '<i class="fa-solid fa-bolt"></i> 立即搜尋' : '<i class="fa-solid fa-magnifying-glass"></i> 立即搜尋';
+      if (!isAdmin) {
+        ['patrol', 'master', 'analytics', 'settings'].forEach(v => {
+          if (!document.getElementById('view-' + v).classList.contains('hidden')) switchTab('dashboard');
+        });
+      }
+    }
+    function openAdminModal() {
+el('loginHint').textContent=(db.auth?'請輸入本機管理密碼。':'首次使用，請設定至少 12 字元的專用密碼。')+' 此密碼只限制本機編輯，資料不加密。';
+el('loginSubmit').textContent=db.auth?'登入':'設定密碼並進入';
+el('repeatPwd').hidden=!!db.auth;el('repeatPwd').value='';el('adminPwdInput').value='';
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.getElementById('adminModal').classList.add('flex');
+      setTimeout(() => document.getElementById('adminPwdInput').focus(), 80);
+    }
+    function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); document.getElementById('adminModal').classList.remove('flex'); }
+    function submitAdminLogin(ev) {
+      ev.preventDefault();
+      runLocal('verifyAdminPassword', [document.getElementById('adminPwdInput').value], res => {
+        if (!res.success) { showToast(res.message, 'error'); return; }
+        STATE.isAdmin = true; STATE.adminToken = res.token;
+        el('adminPwdInput').value='';el('repeatPwd').value='';
+        closeAdminModal(); applyRoleUI();
+        showToast(res.message, 'success');
+        loadDashboard();
+      }, '驗證管理者身分中...');
+    }
+    function runAdminLogout() {
+      runLocal('logoutAdmin', [STATE.adminToken], res => {
+        STATE.isAdmin = false; STATE.adminToken = '';
+        sessionStorage.removeItem('HL_EDU_ADMIN_TOKEN');
+        applyRoleUI();
+        showToast(res.message || '已切回一般訪客閱覽模式。', 'success');
+      });
+    }
+    function runChangeAdminPassword() {
+      const pwd = document.getElementById('newAdminPwd').value.trim();
+      if (pwd.length < 12) { showToast('新密碼至少需 12 碼。', 'warn'); return; }
+      runLocal('changeAdminPassword', [STATE.adminToken, pwd], res => {
+        document.getElementById('newAdminPwd').value = '';
+        showToast(res.message, res.success ? 'success' : 'error');
+      }, '更新管理者密碼中...');
+    }
+    // ========================================================================
+    // 一鍵立即搜尋
+    // ========================================================================
+    function quickHeroSearch(term) { document.getElementById('heroSearchInput').value = term; handleInstantSearch(); }
+    function handleInstantSearch(ev) {
+      if (ev) ev.preventDefault();
+      const q = document.getElementById('heroSearchInput').value.trim();
+      switchTab('dashboard');
+el('fKeyword').value=q;renderEventList();
+el('eventListAnchor').scrollIntoView({behavior:'smooth',block:'start'});
+if(STATE.isAdmin&&q)showToast('已搜尋本機與訂閱資料，可另按「查新聞」查詢公開新聞。','success');
+    }
+    // ========================================================================
+    // 數據直達事件彈窗（只要有數據，直接點開該數據代表的事件清單）
+    // ========================================================================
+    function handleTownshipClick(name, val) {
+      selectTownship(name);
+      if (val > 0) {
+        const list = STATE.events.filter(e => {
+          if (e.Township !== name) return false;
+          if (STATE.mapMode === 'neg') return e.Sentiment === '負向';
+          if (STATE.mapMode === 'pos') return e.Sentiment === '正向';
+          return true;
+        });
+        const modeLabel = STATE.mapMode === 'neg' ? '負向預警' : STATE.mapMode === 'pos' ? '正向亮點' : '全部聲量';
+        openDrilldownModal(`${name} — ${modeLabel}事件 (${list.length} 筆)`, '點擊下方任一事件即可查看完整詳情與 500+ 字 AI 解方', list);
+      }
+    }
+    function openKpiDrilldown(type) {
+      let title = '', list = [];
+      if (type === 'all') { title = '全部監測教育輿情事件'; list = STATE.events; }
+      else if (type === '正向') { title = '正向亮點報導事件'; list = STATE.events.filter(e => e.Sentiment === '正向'); }
+      else if (type === '負向') { title = '負向輿情預警事件'; list = STATE.events.filter(e => e.Sentiment === '負向'); }
+      else if (type === 'rising') { title = '🔥 趨勢上升中議題事件'; list = STATE.events.filter(e => e.TrendStatus === '上升'); }
+      else if (type === 'sy_pos') { title = '水源國小正向亮點新聞'; list = STATE.events.filter(e => isShueiyuanEvent(e) && e.Sentiment === '正向'); }
+      else if (type === 'sy_neg') { title = '水源國小負向預警新聞'; list = STATE.events.filter(e => isShueiyuanEvent(e) && e.Sentiment === '負向'); }
+      if (list.length === 0) { showToast('此指標目前無事件資料。', 'warn'); return; }
+      openDrilldownModal(`${title} (${list.length} 筆)`, '點擊任一事件卡片即可開啟詳情與 AI 深度解方', list);
+    }
+    function openCategoryDrilldown(category, sentiment) {
+      const list = STATE.events.filter(e => (e.Category || '其他') === category && e.Sentiment === sentiment);
+      if (list.length > 0) openDrilldownModal(`花蓮縣「${category}」${sentiment}事件 (${list.length} 筆)`, '點擊任一事件查看詳情與 AI 解方', list);
+    }
+    function openSchoolDrilldown(schoolName, sentiment) {
+      const list = STATE.events.filter(e => e.SchoolName === schoolName && e.Sentiment === sentiment);
+      if (list.length > 0) openDrilldownModal(`${schoolName} — ${sentiment}事件 (${list.length} 筆)`, '點擊任一事件查看詳情與 AI 解方', list);
+    }
+    function openDrilldownModal(title, sub, list) {
+      document.getElementById('ddModalTitle').textContent = title;
+      document.getElementById('ddModalSub').textContent = sub;
+      document.getElementById('ddModalList').innerHTML = list.slice(0, 80).map(e => `
+        <div onclick="closeDrilldownModal(); openEventModal('${e.EventID}')" class="cursor-pointer p-3.5 rounded-xl border theme-subtle hover:border-sky-400 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${sentimentBadge(e.Sentiment)} ${trendBadge(e.TrendStatus)}
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold">${esc(e.Category || '其他')}</span>
+              <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">${esc(e.Platform)}</span>
+              ${e.SchoolName ? `<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-semibold">${esc(e.SchoolName)}</span>` : ''}
+            </div>
+            <span class="text-[11px] theme-muted">${fmtDate(e.PublishedAt)}</span>
+          </div>
+          <div class="text-sm font-bold leading-snug">${esc(e.Title)}</div>
+          <p class="text-xs theme-muted mt-1 line-clamp-2">${esc(e.Summary)}</p>
+        </div>`).join('');
+      document.getElementById('drilldownModal').classList.remove('hidden');
+      document.getElementById('drilldownModal').classList.add('flex');
+    }
+    function closeDrilldownModal() {
+      document.getElementById('drilldownModal').classList.add('hidden');
+      document.getElementById('drilldownModal').classList.remove('flex');
+    }
+    function runPurgeNonHualien() {
+      runLocal('purgeNonHualienEvents', [STATE.adminToken], res => {
+        showToast(res.message, res.success ? 'success' : 'error');
+        loadDashboard();
+      }, '正在掃描並清除非花蓮縣新聞...');
+    }
+    // ========================================================================
+    // 事件詳情 Modal 與 500+ 字 AI 深度解方保留
+    // ========================================================================
+    function openEventModal(eventId) {
+      const ev = STATE.events.find(e => e.EventID === eventId);
+      if (!ev) return;
+      STATE.activeEventId = eventId;
+      trackVisit('事件詳情', `${ev.EventID}｜${String(ev.Title || '').slice(0, 40)}`);
+      document.getElementById('evModalBadges').innerHTML = `
+        ${sentimentBadge(ev.Sentiment)}
+        ${trendBadge(ev.TrendStatus)}
+        <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-[10px] font-bold">${esc(ev.Category || '其他')}</span>
+        <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-bold">${esc(ev.Platform)}</span>
+      `;
+      document.getElementById('evModalTitle').textContent = ev.Title || '';
+      document.getElementById('evModalMeta').textContent = `${ev.Township || '全縣性'}${ev.SchoolName ? '・' + ev.SchoolName : ''}${ev.SchoolLevel ? ' (' + ev.SchoolLevel + ')' : ''} ｜ 發布時間：${fmtDate(ev.PublishedAt)}`;
+      document.getElementById('evModalSummary').textContent = ev.Summary || ev.RawSnippet || '';
+      document.getElementById('evModalUrl').href = safeUrl(ev.Url);
+      const genBtn = document.getElementById('evGenSolBtn');
+      genBtn.classList.toggle('hidden', !STATE.isAdmin);
+      genBtn.classList.toggle('flex', STATE.isAdmin);
+      renderEventSolutionSection(ev);
+      document.getElementById('eventModal').classList.remove('hidden');
+      document.getElementById('eventModal').classList.add('flex');
+    }
+    function renderEventSolutionSection(ev) {
+      const hasSol = !!(ev.AiSolutionDetail && String(ev.AiSolutionDetail).trim().length > 0);
+      document.getElementById('evSolEmpty').classList.toggle('hidden', hasSol);
+      document.getElementById('evSolBody').classList.toggle('hidden', !hasSol);
+      if (hasSol) {
+        const len = String(ev.AiSolutionDetail).trim().length;
+        document.getElementById('evSolMeta').textContent = `已保存在本機（更新時間：${fmtDate(ev.AiSolutionUpdatedAt)}）`;
+        document.getElementById('evSolSummaryText').textContent = ev.AiSolutionSummary || '';
+        document.getElementById('evSolDetailText').textContent = ev.AiSolutionDetail || '';
+        document.getElementById('evSolCharCount').textContent = `共 ${len} 字`;
+      } else {
+        document.getElementById('evSolMeta').textContent = '尚未生成解方';
+      }
+    }
+    function closeEventModal() {
+      document.getElementById('eventModal').classList.add('hidden');
+      document.getElementById('eventModal').classList.remove('flex');
+    }
+    function applySavedEventSolution(res) {
+      const ev = STATE.events.find(e => e.EventID === STATE.activeEventId);
+      if (ev) {
+        ev.AiSolutionSummary = res.solutionSummary;
+        ev.AiSolutionDetail = res.solutionDetail;
+        ev.AiSolutionUpdatedAt = res.solutionUpdatedAt;
+        renderEventSolutionSection(ev);
+        renderEventList();
+        renderShueiyuanFeed();
+      }
+      showToast(res.message, 'success');
+    }
+function runGenerateEventSolution(){
+  runLocal('solution',[STATE.adminToken,STATE.activeEventId],applySavedEventSolution,'AI 撰寫解方中…');
+}
+    function copyTextField(elId, successMsg) {
+      const txt = document.getElementById(elId).textContent;
+      if (!txt) return;
+      navigator.clipboard.writeText(txt).then(() => showToast(successMsg, 'success'));
+    }
+    // ========================================================================
+    // 資料載入與各區塊渲染
+    // ========================================================================
+    function loadDashboard(afterCb) {
+      runLocal('getDashboardData', [STATE.adminToken], data => {
+        if (!data || !data.initialized) {
+          document.getElementById('initBanner').classList.remove('hidden');
+          renderHualienMap();
+          return;
+        }
+        document.getElementById('initBanner').classList.add('hidden');
+        STATE.isAdmin = !!data.isAdmin;
+        if (!STATE.isAdmin && STATE.adminToken) { STATE.adminToken = ''; sessionStorage.removeItem('HL_EDU_ADMIN_TOKEN'); }
+        STATE.events = data.events || [];
+        STATE.townshipStats = data.townshipStats || [];
+        STATE.schools = data.schools || [];
+        STATE.keywords = data.keywords || [];
+        STATE.digests = data.digests || [];
+        STATE.config = data.config || {};
+        STATE.analytics = data.analytics || null;
+        applyRoleUI();
+        renderAll();
+        if (afterCb) afterCb();
+      }, '載入花蓮縣教育輿情戰情資料...');
+    }
+    function renderAll() {
+      renderKPIs(); renderHualienMap(); renderTownshipList(); renderShueiyuanFeed();
+      renderCountyRankings(); renderSchoolRankings(); renderEventList(); renderDigestHistory();
+      if (STATE.isAdmin) { renderKeywords(); renderSchoolTable(); renderSettingsStatus(); renderAnalyticsView(); }
+      if (STATE.digests.length > 0 && !STATE.currentDigest) renderDigestView(STATE.digests[0]);
+    }
+    function renderKPIs() {
+      const ev = STATE.events, total = ev.length;
+      const pos = ev.filter(e => e.Sentiment === '正向').length;
+      const neg = ev.filter(e => e.Sentiment === '負向').length;
+      const rising = ev.filter(e => e.TrendStatus === '上升').length;
+      const pending = ev.filter(e => e.AnalysisStatus === '待AI分析').length;
+      const sy = ev.filter(e => isShueiyuanEvent(e));
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiPending').textContent = `待 AI 判讀：${pending} 筆`;
+      document.getElementById('kpiPos').textContent = pos;
+      document.getElementById('kpiPosPct').textContent = `佔比 ${total ? Math.round(pos * 100 / total) : 0}%`;
+      document.getElementById('kpiNeg').textContent = neg;
+      document.getElementById('kpiNegPct').textContent = `佔比 ${total ? Math.round(neg * 100 / total) : 0}%`;
+      document.getElementById('kpiRising').textContent = rising;
+      document.getElementById('kpiSyPos').textContent = sy.filter(e => e.Sentiment === '正向').length;
+      document.getElementById('kpiSyNeg').textContent = sy.filter(e => e.Sentiment === '負向').length;
+    }
+    function isShueiyuanEvent(e) { const t = `${e.SchoolName || ''} ${e.Title || ''} ${e.Summary || ''} ${e.MatchedKeywords || ''}`; if (/(竹市|新竹).*水源|水源.*(竹市|新竹)/.test(t)) return false; return t.includes('水源'); }
+    function setMapMode(mode) {
+      STATE.mapMode = mode;
+      ['Neg', 'Pos', 'All'].forEach(m => { document.getElementById('mapMode' + m).className = 'px-2.5 py-1 rounded-lg theme-muted hover:opacity-80 transition'; });
+      const activeId = mode === 'neg' ? 'mapModeNeg' : mode === 'pos' ? 'mapModePos' : 'mapModeAll';
+      const activeColor = mode === 'neg' ? 'bg-rose-600 text-white' : mode === 'pos' ? 'bg-emerald-600 text-white' : 'bg-sky-600 text-white';
+      document.getElementById(activeId).className = `px-2.5 py-1 rounded-lg ${activeColor} transition`;
+      renderHualienMap(); renderTownshipList();
+    }
+    function getStatForTownship(name) {
+      return STATE.townshipStats.find(s => s.Township === name) || { Township: name, TotalCount: 0, PositiveCount: 0, NegativeCount: 0, TrendStatus: 'flat', DeltaPercent: 0, TopSchool: '-' };
+    }
+    function getMetricValue(st) { return STATE.mapMode === 'neg' ? Number(st.NegativeCount || 0) : STATE.mapMode === 'pos' ? Number(st.PositiveCount || 0) : Number(st.TotalCount || 0); }
+    function renderHualienMap() {
+      const svg = document.getElementById('hualienSvg');
+      const cs = getComputedStyle(document.documentElement);
+      const emptyFill = (cs.getPropertyValue('--map-empty') || '#f8fafc').trim();
+      const strokeCol = (cs.getPropertyValue('--map-stroke') || '#64748b').trim();
+      const labelCol = (cs.getPropertyValue('--map-label') || '#0f172a').trim();
+      const isDark = document.documentElement.getAttribute('data-theme') === 'night';
+      const oceanText = isDark ? 'rgba(148,163,184,0.28)' : 'rgba(15,23,42,0.16)';
+      const compassStroke = isDark ? '#94a3b8' : '#475569';
+      const legendColors = STATE.mapMode === 'neg'
+        ? [emptyFill, '#fda4af', '#e11d48', '#9f1239']
+        : STATE.mapMode === 'pos'
+          ? [emptyFill, '#6ee7b7', '#10b981', '#047857']
+          : [emptyFill, '#7dd3fc', '#0284c7', '#0369a1'];
+      const legendTitle = STATE.mapMode === 'neg' ? '負向預警' : STATE.mapMode === 'pos' ? '正向亮點' : '總聲量';
+      let defs = `
+        <defs>
+          <filter id="hlMapShadow" x="-8%" y="-4%" width="120%" height="110%">
+            <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="${isDark ? '#020617' : '#0f172a'}" flood-opacity="${isDark ? '0.55' : '0.14'}"/>
+          </filter>
+          <linearGradient id="oceanGlow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${isDark ? '#0f172a' : '#e0f2fe'}" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="${isDark ? '#1e293b' : '#bae6fd'}" stop-opacity="0.32"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="500" height="825" rx="18" fill="url(#oceanGlow)"/>
+        <!-- 裝飾方位羅盤 -->
+        <g transform="translate(52, 56)" opacity="0.72" pointer-events="none">
+          <circle cx="0" cy="0" r="22" fill="none" stroke="${compassStroke}" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <polygon points="0,-16 5,2 0,-2 -5,2" fill="#f59e0b"/>
+          <polygon points="0,16 5,2 0,6 -5,2" fill="${compassStroke}" opacity="0.45"/>
+          <text x="0" y="-25" text-anchor="middle" fill="${compassStroke}" font-size="11" font-weight="800">N</text>
+        </g>
+        <!-- 太平洋地理標示 -->
+        <text x="415" y="420" text-anchor="middle" fill="${oceanText}" font-size="18" font-weight="800" letter-spacing="10" style="writing-mode: vertical-rl;" pointer-events="none">太平洋</text>
+      `;
+      let shapesHtml = '<g filter="url(#hlMapShadow)">';
+      let labelsHtml = '<g>';
+      HUALIEN_MAP_POLYGONS.forEach(p => {
+        const st = getStatForTownship(p.name), val = getMetricValue(st), isSel = STATE.selectedTownship === p.name;
+        let fill = emptyFill;
+        let textCol = labelCol;
+        if (val > 0) {
+          textCol = '#ffffff';
+          if (STATE.mapMode === 'neg') fill = val >= 5 ? '#9f1239' : val >= 2 ? '#e11d48' : '#fda4af';
+          else if (STATE.mapMode === 'pos') fill = val >= 5 ? '#047857' : val >= 2 ? '#10b981' : '#6ee7b7';
+          else fill = val >= 10 ? '#0369a1' : val >= 4 ? '#0284c7' : '#7dd3fc';
+          if (val === 1 && !isDark) textCol = '#0f172a';
+        }
+        const shortName = p.name.replace(/[鄉鎮市]/, '');
+        const trendIcon = st.TrendStatus === 'up' ? '▲' : st.TrendStatus === 'down' ? '▼' : '●';
+        const trendColor = val > 0
+          ? (st.TrendStatus === 'up' ? '#fef08a' : st.TrendStatus === 'down' ? '#bae6fd' : textCol)
+          : (isDark ? '#64748b' : '#94a3b8');
+        shapesHtml += `
+          <path d="${p.d}" fill="${fill}" stroke="${isSel ? '#f59e0b' : strokeCol}" stroke-width="${isSel ? '3.2' : '1.6'}" stroke-linejoin="round"
+            class="map-township ${isSel ? 'selected' : ''}"
+            onclick="handleTownshipClick('${p.name}', ${val})"
+            onmouseenter="showMapTip('${p.name}')" onmouseleave="hideMapTip()" />`;
+        if (p.callout) {
+          const c = p.callout;
+          const pillBg = val > 0 ? (STATE.mapMode === 'neg' ? '#be123c' : STATE.mapMode === 'pos' ? '#047857' : '#0369a1') : (isDark ? '#1e293b' : '#0f172a');
+          const pillStroke = isSel ? '#f59e0b' : 'rgba(255,255,255,0.85)';
+          labelsHtml += `
+            <g class="cursor-pointer" onclick="handleTownshipClick('${p.name}', ${val})" onmouseenter="showMapTip('${p.name}')" onmouseleave="hideMapTip()">
+              <line x1="${c.ax}" y1="${c.ay}" x2="${c.tx - 44}" y2="${c.ty}" stroke="${isSel ? '#f59e0b' : compassStroke}" stroke-width="1.8" stroke-dasharray="2 2"/>
+              <circle cx="${c.ax}" cy="${c.ay}" r="4.5" fill="${val > 0 ? '#f59e0b' : compassStroke}" stroke="#ffffff" stroke-width="1.5"/>
+              ${st.TrendStatus === 'up' && val > 0 ? `<circle cx="${c.ax}" cy="${c.ay}" r="11" fill="none" stroke="#f59e0b" stroke-width="2" class="pulse-circle"/>` : ''}
+              <rect x="${c.tx - 44}" y="${c.ty - 16}" width="88" height="32" rx="10" fill="${pillBg}" stroke="${pillStroke}" stroke-width="${isSel ? '2.4' : '1.3'}"/>
+              <text x="${c.tx}" y="${c.ty - 2}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">${shortName}</text>
+              <text x="${c.tx}" y="${c.ty + 11}" text-anchor="middle" fill="${val > 0 ? '#fef08a' : '#cbd5e1'}" font-size="11" font-weight="900">${val} ${trendIcon}</text>
+            </g>`;
+        } else {
+          labelsHtml += `
+            <g pointer-events="none">
+              ${st.TrendStatus === 'up' && val > 0 ? `<circle cx="${p.cx}" cy="${p.cy}" r="22" fill="none" stroke="#f59e0b" stroke-width="2.4" class="pulse-circle"/>` : ''}
+              <text x="${p.cx}" y="${p.cy - 4}" text-anchor="middle" fill="${textCol}" font-size="14" font-weight="800" style="paint-order:stroke;stroke:${val > 0 && textCol === '#ffffff' ? 'rgba(15,23,42,0.35)' : 'none'};stroke-width:2.5px;">${shortName}</text>
+              <text x="${p.cx}" y="${p.cy + 14}" text-anchor="middle" fill="${trendColor}" font-size="13.5" font-weight="900">${val} ${trendIcon}</text>
+            </g>`;
+        }
+      });
+      shapesHtml += '</g>';
+      labelsHtml += '</g>';
+      const legendHtml = `
+        <g transform="translate(335, 738)" pointer-events="none">
+          <rect x="0" y="0" width="146" height="68" rx="12" fill="${isDark ? 'rgba(15,23,42,0.82)' : 'rgba(255,255,255,0.86)'}" stroke="${strokeCol}" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="12" y="19" fill="${labelCol}" font-size="11" font-weight="800">${legendTitle} 熱度色階</text>
+          <rect x="12" y="28" width="24" height="12" rx="3" fill="${legendColors[0]}" stroke="${strokeCol}" stroke-width="0.8"/>
+          <rect x="44" y="28" width="24" height="12" rx="3" fill="${legendColors[1]}"/>
+          <rect x="76" y="28" width="24" height="12" rx="3" fill="${legendColors[2]}"/>
+          <rect x="108" y="28" width="24" height="12" rx="3" fill="${legendColors[3]}"/>
+          <text x="24" y="55" text-anchor="middle" fill="${labelCol}" font-size="9.5" opacity="0.75">0</text>
+          <text x="56" y="55" text-anchor="middle" fill="${labelCol}" font-size="9.5" opacity="0.75">低</text>
+          <text x="88" y="55" text-anchor="middle" fill="${labelCol}" font-size="9.5" opacity="0.75">中</text>
+          <text x="120" y="55" text-anchor="middle" fill="${labelCol}" font-size="9.5" opacity="0.75">高</text>
+        </g>`;
+      svg.innerHTML = defs + shapesHtml + labelsHtml + legendHtml;
+    }
+    function showMapTip(name) {
+      const st = getStatForTownship(name), tip = document.getElementById('mapTooltip');
+      const arrow = st.TrendStatus === 'up' ? '▲ 上升' : st.TrendStatus === 'down' ? '▼ 下降' : '● 持平';
+      tip.innerHTML = `<div class="font-bold text-amber-300 text-sm mb-1">${name}</div><div>總聲量：<b>${st.TotalCount}</b>（正 ${st.PositiveCount} / 負 ${st.NegativeCount}）</div><div>趨勢：<b>${arrow}</b> (${st.DeltaPercent >= 0 ? '+' : ''}${st.DeltaPercent}%)</div><div class="text-slate-300 mt-1">焦點學校：${esc(st.TopSchool || '-')}</div>`;
+      tip.classList.remove('hidden');
+    }
+    function hideMapTip() { document.getElementById('mapTooltip').classList.add('hidden'); }
+    function renderTownshipList() {
+      const sorted = HUALIEN_MAP_POLYGONS.map(p => getStatForTownship(p.name)).sort((a, b) => getMetricValue(b) - getMetricValue(a));
+      document.getElementById('townshipListBox').innerHTML = sorted.map(st => {
+        const isSel = STATE.selectedTownship === st.Township, val = getMetricValue(st);
+        const iconHtml = st.TrendStatus === 'up'
+          ? `<span class="trend-up-anim text-rose-500 font-bold"><i class="fa-solid fa-arrow-up"></i> ${st.DeltaPercent}%</span>`
+          : st.TrendStatus === 'down' ? `<span class="text-sky-500 font-bold"><i class="fa-solid fa-arrow-down"></i> ${st.DeltaPercent}%</span>` : `<span class="opacity-50">● 持平</span>`;
+        return `<div onclick="handleTownshipClick('${st.Township}', ${val})" class="cursor-pointer px-3 py-2 rounded-xl border text-xs flex items-center justify-between transition ${isSel ? 'bg-amber-500/20 border-amber-400 ring-1 ring-amber-400' : 'theme-subtle hover:border-sky-400'}">
+          <div><span class="font-bold">${st.Township}</span><span class="text-[11px] theme-muted ml-1.5">正 ${st.PositiveCount} / 負 ${st.NegativeCount}</span></div>
+          <div class="flex items-center gap-2">
+            <span title="${val > 0 ? '點擊直接開啟事件' : '目前無事件'}" class="px-2.5 py-0.5 rounded-full font-extrabold ${val > 0 ? 'hover:scale-110 transition shadow-xs ' : ''}${STATE.mapMode === 'neg' ? 'bg-rose-100 text-rose-700' : STATE.mapMode === 'pos' ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700'}">${val}${val > 0 ? ' ↗' : ''}</span>
+            <span class="text-[11px] w-14 text-right">${iconHtml}</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function selectTownship(name) {
+      STATE.selectedTownship = (STATE.selectedTownship === name) ? '' : name;
+      document.getElementById('fTownship').value = STATE.selectedTownship;
+      document.getElementById('clearTownshipBtn').classList.toggle('hidden', !STATE.selectedTownship);
+      renderHualienMap(); renderTownshipList(); renderSchoolRankings(); renderEventList();
+    }
+    function setSyFilter(f) {
+      STATE.syFilter = f;
+      document.getElementById('syTabAll').className = f === 'all' ? 'px-2.5 py-1 rounded-lg bg-slate-900 text-white' : 'px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800';
+      document.getElementById('syTabPos').className = f === '正向' ? 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white' : 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800';
+      document.getElementById('syTabNeg').className = f === '負向' ? 'px-2.5 py-1 rounded-lg bg-rose-600 text-white' : 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800';
+      renderShueiyuanFeed();
+    }
+    function renderShueiyuanFeed() {
+      const box = document.getElementById('shueiyuanFeedBox');
+      let list = STATE.events.filter(e => isShueiyuanEvent(e));
+      if (STATE.syFilter !== 'all') list = list.filter(e => e.Sentiment === STATE.syFilter);
+      if (list.length === 0) {
+        box.innerHTML = `<div class="text-center py-10 text-xs theme-muted"><i class="fa-regular fa-circle-check text-2xl text-teal-500 mb-2"></i><div>目前無符合條件的水源國小報導，可使用上方「一鍵立即搜尋」查詢水源國小最新消息。</div></div>`;
+        return;
+      }
+      box.innerHTML = list.slice(0, 20).map(e => `
+        <div onclick="openEventModal('${e.EventID}')" class="cursor-pointer p-3 rounded-xl border transition hover:shadow-md ${e.Sentiment === '負向' ? 'bg-rose-500/10 border-rose-500/30' : 'bg-emerald-500/10 border-emerald-500/30'}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${sentimentBadge(e.Sentiment)}
+              <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 text-[10px] font-bold">${esc(e.Category)}</span>
+              ${e.AiSolutionDetail ? '<span class="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 text-[10px] font-bold">✨ 含AI解方</span>' : ''}
+            </div>
+            <span class="text-[10px] theme-muted">${fmtDate(e.PublishedAt)}</span>
+          </div>
+          <div class="text-xs font-bold leading-snug">${esc(e.Title)}</div>
+          <p class="text-[11px] theme-muted mt-1 line-clamp-2">${esc(e.Summary)}</p>
+        </div>`).join('');
+    }
+    function renderCountyRankings() {
+      const build = (sentiment, elId) => {
+        const map = Object.create(null);
+        STATE.events.filter(e => e.Sentiment === sentiment).forEach(e => {
+          const cat = e.Category || '其他';
+          if (!map[cat]) map[cat] = { name: cat, count: 0, rising: false };
+          map[cat].count++;
+          if (e.TrendStatus === '上升') map[cat].rising = true;
+        });
+        const top = Object.values(map).sort((a, b) => b.count - a.count).slice(0, 5);
+        document.getElementById(elId).innerHTML = top.length === 0 ? `<div class="theme-muted py-3 text-center">尚無資料</div>` : top.map((item, idx) => `
+          <div onclick="openCategoryDrilldown(decodeURIComponent('${encodeURIComponent(item.name).replace(/'/g,"%27")}'), '${sentiment}')" class="cursor-pointer hover:border-sky-400 transition night-light-box flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/60">
+            <div class="flex items-center gap-2 truncate"><span class="w-5 h-5 rounded-full text-[10px] font-extrabold flex items-center justify-center ${idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'}">${idx + 1}</span><span class="font-bold truncate">${esc(item.name)}</span>${item.rising ? '<span class="text-amber-500 font-bold text-[10px]">🔥↑</span>' : ''}</div>
+            <span class="font-extrabold ${sentiment === '正向' ? 'text-emerald-600' : 'text-rose-600'}">${item.count} 則</span>
+          </div>`).join('');
+      };
+      build('正向', 'countyPosRank'); build('負向', 'countyNegRank');
+    }
+    function setRankLevel(lvl) {
+      STATE.rankLevel = lvl;
+      document.querySelectorAll('.level-pill').forEach(btn => {
+        btn.className = btn.dataset.level === lvl ? 'level-pill px-2 py-1 rounded-lg bg-indigo-600 text-white' : 'level-pill px-2 py-1 rounded-lg bg-slate-200 text-slate-800 hover:bg-slate-300';
+      });
+      renderSchoolRankings();
+    }
+    function renderSchoolRankings() {
+      const build = (sentiment, elId) => {
+        const map = Object.create(null);
+        STATE.events.filter(e => e.Sentiment === sentiment && e.SchoolName && (!STATE.rankLevel || e.SchoolLevel === STATE.rankLevel) && (!STATE.selectedTownship || e.Township === STATE.selectedTownship))
+          .forEach(e => {
+            if (!map[e.SchoolName]) map[e.SchoolName] = { name: e.SchoolName, level: e.SchoolLevel, township: e.Township, count: 0 };
+            map[e.SchoolName].count++;
+          });
+        const top = Object.values(map).sort((a, b) => b.count - a.count).slice(0, 5);
+        document.getElementById(elId).innerHTML = top.length === 0 ? `<div class="theme-muted py-3 text-center">尚無符合條件學校</div>` : top.map((item, idx) => `
+          <div onclick="openSchoolDrilldown(decodeURIComponent('${encodeURIComponent(item.name).replace(/'/g,"%27")}'), '${sentiment}')" class="cursor-pointer hover:border-sky-400 transition night-light-box flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/60 gap-2">
+            <div class="truncate"><span class="font-bold">${idx + 1}. ${esc(item.name)}</span><span class="text-[10px] theme-muted ml-1">${esc(item.township)}・${esc(item.level)}</span></div>
+            <span class="font-extrabold shrink-0 ${sentiment === '正向' ? 'text-emerald-600' : 'text-rose-600'}">${item.count} 則</span>
+          </div>`).join('');
+      };
+      build('正向', 'schoolPosRank'); build('負向', 'schoolNegRank');
+    }
+    function renderEventList() {
+      const kw = document.getElementById('fKeyword').value.trim().toLowerCase();
+      const tw = document.getElementById('fTownship').value, lv = document.getElementById('fSchoolLevel').value;
+      const pf = document.getElementById('fPlatform').value, st = document.getElementById('fSentiment').value, tr = document.getElementById('fTrend').value;
+      const filtered = STATE.events.filter(e => {
+        if (tw && e.Township !== tw) return false;
+        if (lv && e.SchoolLevel !== lv) return false;
+        if (pf) { if (pf === '大型入口網' || pf === '七大社群網') { if (e.SourceType !== pf) return false; } else if (e.Platform !== pf) return false; }
+        if (st && e.Sentiment !== st) return false;
+        if (tr && e.TrendStatus !== tr) return false;
+        if (kw && !`${e.Title} ${e.Summary} ${e.SchoolName} ${e.Category} ${e.Township}`.toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      document.getElementById('eventCountLabel').textContent = `共 ${filtered.length} 筆`;
+      const box = document.getElementById('eventListBox');
+      if (filtered.length === 0) { box.innerHTML = `<div class="text-center py-10 text-xs theme-muted">尚無符合條件的事件。可調整篩選，或按「本機管理」進入海巡收錄與資料匯入。</div>`; return; }
+      box.innerHTML = filtered.map(e => `
+        <div class="p-3.5 rounded-xl border theme-subtle hover:border-sky-400 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${sentimentBadge(e.Sentiment)} ${trendBadge(e.TrendStatus)}
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-[10px] font-bold">${esc(e.Category || '其他')}</span>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-semibold">${esc(e.Township || '全縣性')}${e.SchoolName ? '・' + esc(e.SchoolName) : ''}${e.SchoolLevel ? ' (' + esc(e.SchoolLevel) + ')' : ''}</span>
+              <span class="px-2 py-0.5 rounded-md ${e.SourceType === '七大社群網' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'} text-[10px] font-bold">${esc(e.Platform)}</span>
+              ${e.AiSolutionDetail ? '<span class="px-2 py-0.5 rounded-md bg-violet-100 text-violet-800 text-[10px] font-bold"><i class="fa-solid fa-wand-magic-sparkles mr-0.5"></i>已保留AI解方</span>' : ''}
+            </div>
+            <span class="text-[11px] theme-muted">${fmtDate(e.PublishedAt)}</span>
+          </div>
+          <h3 onclick="openEventModal('${e.EventID}')" class="cursor-pointer text-sm font-bold leading-snug hover:text-sky-600 transition">${esc(e.Title)}</h3>
+          <p class="text-xs theme-muted mt-1 leading-relaxed">${esc(e.Summary)}</p>
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <button onclick="openEventModal('${e.EventID}')" class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold flex items-center gap-1 transition">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> ${e.AiSolutionDetail ? '檢視 500+ 字 AI 解方與摘要' : '開啟詳情／AI 解方'}
+            </button>
+            <a href="${esc(safeUrl(e.Url))}" target="_blank" rel="noopener" class="text-sky-500 hover:underline font-bold flex items-center gap-1">前往原始網址 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+          </div>
+        </div>`).join('');
+    }
+    // ========================================================================
+    // 稽核紀錄與訪客來源統計渲染 (管理者專用)
+    // ========================================================================
+    function renderAnalyticsView() {
+      const an = STATE.analytics;
+      if (!an) return;
+      document.getElementById('anTotalVisits').textContent = an.totalVisits || 0;
+      document.getElementById('anTodayVisits').textContent = an.todayVisits || 0;
+      document.getElementById('anSourceCount').textContent = (an.sourceRanking || []).length;
+      document.getElementById('anAuditCount').textContent = (an.adminAudits || []).length;
+      const total = Math.max(1, an.totalVisits || 1);
+      document.getElementById('anSourceBars').innerHTML = (an.sourceRanking || []).map(s => {
+        const pct = Math.round((s.count * 100) / total);
+        return `<div>
+          <div class="flex justify-between font-semibold mb-1"><span>${esc(s.source)}</span><span>${s.count} 次 (${pct}%)</span></div>
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-sky-500 rounded-full" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('') || '<div class="theme-muted text-center py-6">尚無訪客來源紀錄</div>';
+      renderAnalyticsTables();
+    }
+    function renderAnalyticsTables() {
+      const an = STATE.analytics;
+      if (!an) return;
+      const pageFilter = document.getElementById('auditPageFilter').value;
+      const audits = (an.adminAudits || []).filter(a => !pageFilter || String(a.PageTab || '').includes(pageFilter));
+      document.getElementById('anAuditTableBody').innerHTML = audits.map(a => `
+        <tr>
+          <td class="p-2 whitespace-nowrap theme-muted">${fmtDate(a.Timestamp)}</td>
+          <td class="p-2 font-semibold">${esc(a.PageTab)}</td>
+          <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">${esc(a.ActionType)}</span></td>
+          <td class="p-2">${esc(a.Detail)}</td>
+        </tr>`).join('') || '<tr><td colspan="4" class="p-4 text-center theme-muted">尚無異動紀錄</td></tr>';
+      document.getElementById('anVisitTableBody').innerHTML = (an.recentVisits || []).map(v => `
+        <tr>
+          <td class="p-2 whitespace-nowrap theme-muted">${fmtDate(v.Timestamp)}</td>
+          <td class="p-2"><span class="px-1.5 py-0.5 rounded ${v.Role === '管理者' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'} font-bold text-[10px]">${esc(v.Role)}</span></td>
+          <td class="p-2 font-semibold">${esc(v.Source)}</td>
+          <td class="p-2 theme-muted">${esc(v.DeviceType)}</td>
+          <td class="p-2">${esc(v.PageTab)}${v.EventViewed ? '：' + esc(v.EventViewed) : ''}</td>
+        </tr>`).join('') || '<tr><td colspan="5" class="p-4 text-center theme-muted">尚無訪客閱覽紀錄</td></tr>';
+    }
+    // ========================================================================
+    // 每週紀事、海巡、關鍵字、系統設定動作
+    // ========================================================================
+function runGenerateDigest(useAI=false){
+ const params={startDate:el('digStart').value,endDate:el('digEnd').value,persona:el('digPersona').value};
+ runLocal('weekly',[STATE.adminToken,params,useAI],r=>{
+ STATE.digests.unshift(r.digest);renderDigestHistory();renderDigestView(r.digest);showToast(r.message,'success');
+ },'正在彙整週報…');
+}
+    function renderDigestHistory() {
+      document.getElementById('historyDigestSelect').innerHTML = `<option value="">調閱歷週存檔紀錄 (${STATE.digests.length} 筆)...</option>` +
+        STATE.digests.map((d, i) => `<option value="${i}">[${esc(d.persona)}] ${esc(d.dateRange)} - ${esc(d.title || (d.structured && d.structured.title) || '')}</option>`).join('');
+    }
+    function loadSelectedHistoryDigest() { const idx = document.getElementById('historyDigestSelect').value; if (idx !== '') renderDigestView(STATE.digests[Number(idx)]); }
+    function renderDigestView(digest) {
+      if (!digest || !digest.structured) return;
+      STATE.currentDigest = digest; const s = digest.structured;
+      document.getElementById('digestEmptyState').classList.add('hidden');
+      document.getElementById('digestContentArea').classList.remove('hidden');
+      document.getElementById('digBadgePersona').textContent = digest.persona;
+      document.getElementById('digBadgeRange').textContent = `統計區間：${digest.dateRange}（涵蓋 ${digest.eventCount} 則事件）`;
+      document.getElementById('digTitle').textContent = s.title || digest.title;
+      document.getElementById('digMetaLine').textContent = `產出身分：${digest.persona} ｜ 統計區間：${digest.dateRange}`;
+      document.getElementById('digOverview').textContent = s.overview || '';
+      document.getElementById('digSyHighlight').textContent = s.shueiyuanHighlight || '';
+      document.getElementById('digRoleModels').innerHTML = (s.roleModels || []).map(r => `<div class="night-light-box bg-white rounded-lg p-3 border border-emerald-500/20"><div class="font-bold">${esc(r.headline)}</div><p class="text-xs theme-muted mt-1">${esc(r.takeaway)}</p>${r.url ? `<a href="${esc(safeUrl(r.url))}" target="_blank" class="no-print text-[11px] text-emerald-600 font-semibold mt-1 inline-block">參考新聞連結 ↗</a>` : ''}</div>`).join('') || '<div class="text-xs theme-muted">本週無特別列舉案例。</div>';
+      document.getElementById('digCautions').innerHTML = (s.cautions || []).map(c => `<div class="night-light-box bg-white rounded-lg p-3 border border-rose-500/20"><div class="font-bold">${esc(c.headline)}</div><p class="text-xs theme-muted mt-1">${esc(c.lesson)}</p>${c.url ? `<a href="${esc(safeUrl(c.url))}" target="_blank" class="no-print text-[11px] text-rose-600 font-semibold mt-1 inline-block">參考新聞連結 ↗</a>` : ''}</div>`).join('') || '<div class="text-xs theme-muted">本週無重大負面警戒案例。</div>';
+      document.getElementById('digChecklist').innerHTML = (s.teacherChecklist || []).map(item => `<li>${esc(item)}</li>`).join('');
+      document.getElementById('digClosing').textContent = s.closingRemarks || '';
+      document.getElementById('digLineText').value = digest.lineText || s.lineShareText || '';
+    }
+    function copyLineDigest() { const txt = document.getElementById('digLineText').value; if (txt) navigator.clipboard.writeText(txt).then(() => showToast('已複製 LINE 群組懶人包！', 'success')); }
+    function submitManualPatrol(ev) {
+      ev.preventDefault();
+      const form = { platform: document.getElementById('pPlatform').value, township: document.getElementById('pTownship').value, sentiment: document.getElementById('pSentiment').value, title: document.getElementById('pTitle').value, url: document.getElementById('pUrl').value, snippet: document.getElementById('pSnippet').value, runAiNow: document.getElementById('pRunAi').checked };
+      runLocal('addManualPatrolEvent', [STATE.adminToken, form], res => {
+        showToast(res.message, res.success ? 'success' : 'error');
+        if (res.success) { document.getElementById('pTitle').value = ''; document.getElementById('pUrl').value = ''; document.getElementById('pSnippet').value = ''; loadDashboard(); }
+      }, '正在收錄貼文並執行語意歸戶...');
+    }
+    function renderKeywords() {
+      document.getElementById('keywordListBox').innerHTML = STATE.keywords.map(k => {
+        const badge = k.Type === '正向' ? 'bg-emerald-100 text-emerald-800' : k.Type === '負向' ? 'bg-rose-100 text-rose-800' : k.Type === '水源專屬' ? 'bg-teal-100 text-teal-800' : 'bg-slate-200 text-slate-700';
+        return `<div class="flex items-center justify-between px-3 py-1.5 rounded-lg theme-subtle border"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded font-bold text-[10px] ${badge}">${esc(k.Type)}</span><span class="font-bold">${esc(k.Keyword)}</span><span class="text-[10px] theme-muted">權重 ${k.Weight}</span></div><button onclick="runDeleteKeyword('${k.KeywordID}')" class="theme-muted hover:text-rose-500"><i class="fa-solid fa-trash-can"></i></button></div>`;
+      }).join('');
+    }
+    function runAddKeyword() { const kw = document.getElementById('newKwWord').value.trim(); if (!kw) return; runLocal('addKeywordItem', [STATE.adminToken, { type: document.getElementById('newKwType').value, keyword: kw, weight: 3 }], res => { showToast(res.message, 'success'); document.getElementById('newKwWord').value = ''; loadDashboard(); }, '新增關鍵字...'); }
+    function runDeleteKeyword(id) { runLocal('deleteKeywordItem', [STATE.adminToken, id], res => { showToast(res.message, 'success'); loadDashboard(); }, '刪除關鍵字...'); }
+    function renderSchoolTable() {
+      const q = (document.getElementById('schoolSearchInput').value || '').trim().toLowerCase();
+      document.getElementById('schoolTableBody').innerHTML = STATE.schools.filter(s => !q || `${s.Township} ${s.SchoolLevel} ${s.SchoolName} ${s.Aliases}`.toLowerCase().includes(q)).map(s => `
+        <tr class="hover:opacity-85"><td class="p-2 font-semibold">${esc(s.Township)}</td><td class="p-2"><span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold">${esc(s.SchoolLevel)}</span></td><td class="p-2 font-bold ${String(s.IsSpotlight).toUpperCase() === 'TRUE' ? 'text-teal-500' : ''}">${esc(s.SchoolName)}</td><td class="p-2 theme-muted">${esc(s.Aliases)}</td></tr>`).join('');
+    }
+    function onAiProviderChange() {
+      const p = document.getElementById('cfgAiProvider').value;
+      document.getElementById('cfgAiBaseUrl').value = p === 'ollama' ? 'https://app.truku.tw/ollama' : 'https://app.truku.tw/ollama/v1';
+      if (!document.getElementById('cfgLlmModel').value.trim()) {
+        document.getElementById('cfgLlmModel').value = 'gemma4:26b';
+      }
+    }
+    function applyTrukuPreset(mode) {
+      document.getElementById('cfgAiProvider').value = mode;
+      document.getElementById('cfgAiBaseUrl').value = mode === 'ollama' ? 'https://app.truku.tw/ollama' : 'https://app.truku.tw/ollama/v1';
+      document.getElementById('cfgLlmModel').value = 'gemma4:26b';
+      showToast(`已套用 ${mode === 'ollama' ? 'Ollama 原生' : 'OpenAI 相容'} + gemma4:26b，請點擊「儲存並立即測試連線」。`, 'success');
+    }
+    function renderLlmDiagBox(type, title, lines) {
+      const box = document.getElementById('llmTestResultBox');
+      if (!box) return;
+      const cls = type === 'success'
+        ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+        : 'bg-rose-50 border-rose-300 text-rose-950';
+      box.className = `rounded-xl border p-3.5 text-xs space-y-1.5 ${cls}`;
+      box.innerHTML = `<div class="font-extrabold text-sm">${title}</div>` +
+        lines.map(l => `<div class="leading-relaxed break-all">${l}</div>`).join('');
+      box.classList.remove('hidden');
+    }
+    async function browserCallLlm_(cfg, prompt, expectJson) {
+      const provider = (cfg.provider || 'openai').toLowerCase();
+      const baseUrl = String(cfg.baseUrl || 'https://app.truku.tw/ollama/v1').replace(/\/+$/, '');
+      const rootUrl = baseUrl.replace(/\/v1\/?$/i, '').replace(/\/+$/, '');
+      const model = String(cfg.model || 'gemma4:26b').replace(/：/g, ':').trim();
+      const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+      if (cfg.apiKey) headers['Authorization'] = 'Bearer ' + cfg.apiKey;
+      const messages = [];
+      if (expectJson) messages.push({ role: 'system', content: '你必須只輸出合法的純 JSON 格式，不要加上任何額外解說或 Markdown 標記。' });
+      messages.push({ role: 'user', content: prompt });
+      const endpoint = provider === 'ollama'
+        ? `${rootUrl}/api/chat`
+        : (/\/v1$/i.test(baseUrl) ? `${baseUrl}/chat/completions` : `${baseUrl}/v1/chat/completions`);
+      const body = provider === 'ollama'
+        ? { model, messages, stream: false, options: { temperature: expectJson ? 0.25 : 0.5, num_predict: expectJson ? 2400 : 1200 }, ...(expectJson ? { format: 'json' } : {}) }
+        : { model, messages, temperature: expectJson ? 0.25 : 0.5, max_tokens: expectJson ? 2400 : 1200, stream: false };
+      const t0 = Date.now();
+      let resp;
+      try {
+        resp = await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify(body), mode:'cors',redirect:'error',signal:AbortSignal.timeout(120000) });
+      } catch (netErr) {
+throw Error('請確認模型網址、憑證及伺服器 CORS 來源設定。');
+      }
+      const latencyMs = Date.now() - t0;
+      const raw = await resp.text();
+      if (!resp.ok) throw new Error(`HTTP ${resp.status} (${latencyMs}ms)｜${endpoint}｜${raw.slice(0, 240)}`);
+      const json = JSON.parse(raw);
+      const content = provider === 'ollama'
+        ? ((json.message && json.message.content) || json.response || '')
+        : ((json.choices && json.choices[0] && json.choices[0].message && (json.choices[0].message.content || json.choices[0].message.reasoning_content)) || '');
+      if (!content) throw new Error('伺服器未回傳有效文字內容。');
+      return {
+        text: String(content).replace(/<(?:think|thought)>[\s\S]*?<\/(?:think|thought)>/gi, '').trim(),
+        endpoint, httpCode: resp.status, latencyMs, provider, model
+      };
+    }
+    async function browserDetectModels_(cfg) {
+      const baseUrl = String(cfg.baseUrl || 'https://app.truku.tw/ollama/v1').replace(/\/+$/, '');
+      const rootUrl = baseUrl.replace(/\/v1\/?$/i, '').replace(/\/+$/, '');
+      const headers = { 'Accept': 'application/json' };
+      if (cfg.apiKey) headers['Authorization'] = 'Bearer ' + cfg.apiKey;
+      const probes = cfg.provider === 'ollama'
+        ? [{ label: 'Ollama (/api/tags)', url: `${rootUrl}/api/tags`, type: 'ollama' }, { label: 'OpenAI (/v1/models)', url: `${rootUrl}/v1/models`, type: 'openai' }]
+        : [{ label: 'OpenAI (/models)', url: `${/\/v1$/i.test(baseUrl) ? baseUrl : baseUrl + '/v1'}/models`, type: 'openai' }, { label: 'Ollama (/api/tags)', url: `${rootUrl}/api/tags`, type: 'ollama' }];
+      const diags = [];
+      for (const p of probes) {
+        try {
+          const r = await fetch(p.url, { method: 'GET', headers, mode:'cors',redirect:'error',signal:AbortSignal.timeout(120000) });
+          const txt = await r.text();
+          if (r.ok) {
+            const j = JSON.parse(txt);
+            const models = p.type === 'openai'
+              ? (j.data || []).map(m => String(m.id || '').trim()).filter(Boolean)
+              : (j.models || []).map(m => String(m.name || m.model || '').trim()).filter(Boolean);
+            diags.push(`✅ [瀏覽器直連] ${p.label}：HTTP ${r.status}，找到 ${models.length} 個模型`);
+            if (models.length) return { success: true, models, diagnostics: diags };
+          } else {
+            diags.push(`❌ [瀏覽器直連] ${p.label}：HTTP ${r.status} ${txt.slice(0, 100)}`);
+          }
+        } catch (e) {
+          diags.push(`❌ [瀏覽器直連] ${p.label}：${e.message}（若為 Failed to fetch 代表伺服器未開 CORS Header）`);
+        }
+      }
+      return { success: false, models: [], diagnostics: diags };
+    }
+    function renderSettingsStatus() {
+      const c = STATE.config || {};
+      const provName = c.aiProvider === 'ollama' ? 'Ollama 原生' : 'OpenAI 相容';
+const routeName='瀏覽器直連';
+      document.getElementById('cfgLlmStatus').innerHTML = c.hasAiKey
+        ? `<span class="text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i>本頁金鑰（${esc(c.maskedKey || '已設定')}｜${esc(provName)}｜${esc(c.aiModel || 'gemma4:26b')}｜${routeName}）</span>`
+        : '<span class="text-rose-500"><i class="fa-solid fa-circle-xmark mr-1"></i>尚未設定金鑰</span>';
+      document.getElementById('cfgAiProvider').value = c.aiProvider === 'ollama' ? 'ollama' : 'openai';
+      document.getElementById('cfgAiBaseUrl').value = c.aiBaseUrl || (c.aiProvider === 'ollama' ? 'https://app.truku.tw/ollama' : 'https://app.truku.tw/ollama/v1');
+      document.getElementById('cfgLlmModel').value = c.aiModel || 'gemma4:26b';
+      if (document.getElementById('cfgRouteMode')) document.getElementById('cfgRouteMode').value = c.aiRouteMode || 'auto';
+      if (c.trendRiseRatio) document.getElementById('cfgTrendRatio').value = c.trendRiseRatio;
+      const trs = c.activeTriggers || [];
+      document.getElementById('cfgTriggerStatus').textContent = trs.length > 0 ? `目前啟用中排程 (${trs.length} 組)：${trs.join('、')}` : '目前尚未啟用任何自動排程。';
+    }
+    function applyDetectedModelsUI(models, recommended) {
+      const dl = document.getElementById('aiModelSuggestions');
+      const chips = document.getElementById('detectedModelsChips');
+      dl.innerHTML = models.map(m => `<option value="${esc(m)}"></option>`).join('');
+      chips.innerHTML = models.slice(0, 10).map(m =>
+        `<button type="button" onclick="document.getElementById('cfgLlmModel').value=this.textContent.trim()" class="px-2 py-0.5 rounded-md bg-sky-100 hover:bg-sky-200 text-sky-800 text-[11px] font-mono font-bold transition">${esc(m)}</button>`
+      ).join('');
+      if (recommended) document.getElementById('cfgLlmModel').value = recommended;
+    }
+async function runDetectModels(){
+ try{
+ check();const baseUrl=validateBase(el('cfgAiBaseUrl').value.trim());
+ const cfg={provider:el('cfgAiProvider').value,baseUrl,apiKey:el('cfgLlmKey').value.trim()||(baseUrl===llm().baseUrl?secret:'')};
+ showLoading('偵測模型…');const r=await browserDetectModels_(cfg);
+ renderLlmDiagBox(r.success?'success':'error','模型清單',r.diagnostics.map(esc));
+ if(r.success)applyDetectedModelsUI(r.models,r.models[0]);
+ }catch(e){showToast(e.message,'error')}finally{hideLoading()}
+}
+    function runFetchFeeds() { runLocal('fetchAllFeedsAdmin', [STATE.adminToken], res => { showToast(res.message, res.success ? 'success' : 'error'); loadDashboard(); }, '正在抓取入口網與社群教育報導...'); }
+function runLlmBatch(){runLocal('batch',[STATE.adminToken],r=>{showToast(r.message,'success');loadDashboard()},'批次判讀中…')}
+    function runSaveSettings(andTest) {
+      const payload = {
+        aiProvider: document.getElementById('cfgAiProvider').value,
+        aiBaseUrl: document.getElementById('cfgAiBaseUrl').value.trim(),
+        aiApiKey: document.getElementById('cfgLlmKey').value,
+        aiModel: document.getElementById('cfgLlmModel').value.trim(),
+        aiRouteMode: document.getElementById('cfgRouteMode').value,
+        trendRiseRatio: document.getElementById('cfgTrendRatio').value
+      };
+      runLocal('saveApiSettings', [STATE.adminToken, payload], res => {
+        document.getElementById('cfgLlmKey').value = '';
+        showToast(res.message, 'success');
+        if (andTest) {
+          runTestLlm();
+        } else {
+          loadDashboard();
+        }
+      }, '正在儲存自建 LLM 連線設定...');
+    }
+async function runTestLlm(){
+ try{check();showLoading('測試連線…');const out=await browserCallLlm_(llm(),'請回覆連線成功',false);
+ renderLlmDiagBox('success','測試成功',[esc(out.model)+' · '+out.latencyMs+' ms',esc(out.text.slice(0,180))]);
+ }catch(e){renderLlmDiagBox('error','連線失敗',[esc(e.message)])}finally{hideLoading();loadDashboard()}
+}
+    function runSetupTriggers() { runLocal('setupAutoTriggers', [STATE.adminToken], res => { showToast(res.message, 'success'); loadDashboard(); }, '設定自動排程中...'); }
+    function runRemoveTriggers() { runLocal('removeAutoTriggers', [STATE.adminToken], res => { showToast(res.message, 'success'); loadDashboard(); }, '停用排程中...'); }
+    const TAB_LABELS = { dashboard: '戰情總覽', digest: '每週紀事與宣導', patrol: '七大社群海巡收錄', master: '關鍵字與學校主檔', analytics: '本機操作與瀏覽紀錄', settings: '系統設定與排程' };
+    function switchTab(tab) {
+      Object.keys(TAB_LABELS).forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'digest') trackVisit('每週紀事與宣導', '');
+      if (tab === 'analytics' && STATE.isAdmin) loadDashboard();
+    }
+    function sentimentBadge(s) { return s === '正向' ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">正向</span>` : s === '負向' ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">負向</span>` : `<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">中性</span>`; }
+    function trendBadge(t) { return t === '上升' ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">🔥 趨勢上升</span>` : t === '下降' ? `<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 text-[10px] font-semibold">▼ 降溫</span>` : ''; }
+    function fmtDate(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d.getTime()) ? esc(iso) : `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
+    function esc(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function showLoading(msg) { document.getElementById('loadingText').textContent = msg || '處理中...'; document.getElementById('loadingOverlay').classList.remove('hidden'); document.getElementById('loadingOverlay').classList.add('flex'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); document.getElementById('loadingOverlay').classList.remove('flex'); }
+    function showToast(msg, type) {
+      const box = document.getElementById('toastBox');
+      box.className = `no-print fixed bottom-5 right-5 z-50 max-w-md rounded-xl px-4 py-3 text-sm font-semibold shadow-xl border ${type === 'error' ? 'bg-rose-50 text-rose-900 border-rose-300' : type === 'warn' ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-emerald-50 text-emerald-900 border-emerald-300'}`;
+      box.textContent = msg; box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 5000);
+    }
+  </script>
+</body>
+</html>
