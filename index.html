@@ -71,7 +71,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- 頂部導覽列 -->
-  <div id="connection" role="status" style="background:#fff1c2;color:#713d0c;text-align:center;padding:9px;font:600 14px/1.6 sans-serif">正在讀取本機資料…</div>
+  <div class="no-print" id="connection" role="status" style="background:#fff1c2;color:#713d0c;text-align:center;padding:9px;font:600 14px/1.6 sans-serif">正在讀取本機資料…</div>
   <header class="no-print theme-nav text-white sticky top-0 z-30 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
@@ -147,13 +147,13 @@
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold mb-2.5 backdrop-blur-sm">
             <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-            <span>即時監測：花蓮縣 13 鄉鎮市 × 大學至幼兒園 × 七大社群與入口網</span>
+            <span>花蓮縣 13 鄉鎮市｜公開新聞訂閱與社群手動收錄</span>
           </div>
           <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight leading-snug">
-            掌握花蓮教育正向亮點，即時預警校園輿情趨勢
+            掌握花蓮教育亮點與校園輿情趨勢
           </h1>
           <p class="text-xs md:text-sm text-white/85 mt-1.5 leading-relaxed">
-            點擊任一教育議題皆可檢視 自建 LLM (gemma4:26b) 保留之 500+ 字深度實戰解方與摘要；整合水源國小雷達與每週校長／小編宣導懶人包。
+            從地圖查看各鄉鎮事件，追蹤水源國小動態。進入本機管理後，可收錄新聞、製作週報或連接 AI 分析。
           </p>
         </div>
         <div class="w-full lg:w-[480px] bg-white/12 backdrop-blur-md border border-white/25 rounded-2xl p-3.5 shadow-xl">
@@ -162,7 +162,7 @@
             <span id="instantSearchModeHint" class="text-amber-200">訪客模式：即時檢索站內輿情庫</span>
           </div>
           <form onsubmit="handleInstantSearch(event)" class="flex gap-2">
-            <input id="heroSearchInput" type="text" placeholder="輸入學校、鄉鎮或議題（如：水源國小、營養午餐、霸凌）" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-xs md:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            <input id="heroSearchInput" type="text" placeholder="輸入學校、鄉鎮或議題（如：水源國小、營養午餐、霸凌）" class="min-w-0 flex-1 px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-xs md:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400" />
             <button type="submit" id="heroSearchBtn" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs md:text-sm font-extrabold whitespace-nowrap shadow flex items-center gap-1.5 transition">
               <i class="fa-solid fa-bolt"></i> 立即搜尋
             </button>
@@ -171,9 +171,9 @@
             <span class="text-white/70">熱門快搜：</span>
             <button onclick="quickHeroSearch('水源國小')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">水源國小</button>
             <button onclick="quickHeroSearch('水源少棒')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">水源少棒</button>
-            <button onclick="quickHeroSearch('花蓮 營養午餐')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">營養午餐</button>
-            <button onclick="quickHeroSearch('花蓮 校園安全')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">校園安全</button>
-            <button onclick="quickHeroSearch('花蓮 獲獎')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">競賽獲獎</button>
+            <button onclick="quickHeroSearch('營養午餐')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">營養午餐</button>
+            <button onclick="quickHeroSearch('校園安全')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">校園安全</button>
+            <button onclick="quickHeroSearch('獲獎')" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 transition">競賽獲獎</button>
           </div>
         </div>
       </div>
@@ -270,7 +270,7 @@
       </div>
 <p id="loginHint" class="text-sm mb-4"></p>
       <form onsubmit="submitAdminLogin(event)" class="space-y-3">
-        <input id="adminPwdInput" type="password" required placeholder="請輸入管理者密碼" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        <input id="adminPwdInput" type="password" required placeholder="請輸入本機密碼" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
 <input id="repeatPwd" type="password" placeholder="再次輸入新密碼" class="w-full p-3 rounded-xl border text-sm text-slate-900">
 <button id="loginSubmit" type="submit" class="w-full py-3 rounded-xl bg-amber-500 text-slate-950 font-bold">本機管理</button>
       </form>
@@ -871,7 +871,7 @@
       if (loadingMsg) showLoading(loadingMsg);
       requestData(fnName,args || []).then(res => {
         hideLoading();
-        if (onSuccess) onSuccess(res);
+        if (onSuccess) return onSuccess(res);
       }).catch(err => {
         hideLoading();
         if (fnName === 'getDashboardData') el('connection').textContent=err.message;
@@ -1595,7 +1595,7 @@ const routeName='瀏覽器直連';
       if (document.getElementById('cfgRouteMode')) document.getElementById('cfgRouteMode').value = c.aiRouteMode || 'auto';
       if (c.trendRiseRatio) document.getElementById('cfgTrendRatio').value = c.trendRiseRatio;
       const trs = c.activeTriggers || [];
-      document.getElementById('cfgTriggerStatus').textContent = trs.length > 0 ? `目前啟用中排程 (${trs.length} 組)：${trs.join('、')}` : '目前尚未啟用任何自動排程。';
+      document.getElementById('cfgTriggerStatus').textContent = trs.length > 0 ? `目前啟用中排程 (${trs.length} 組)：${trs.join('、')}` : '本頁定時更新已關閉。網站另由 GitHub Actions 排程建置。';
     }
     function applyDetectedModelsUI(models, recommended) {
       const dl = document.getElementById('aiModelSuggestions');
